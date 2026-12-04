@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SILICONLAB · 青少年 AI 作品集实验室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+</head>
+<body>
+  <!-- =========================================================
+       LEVEL 1 & LEVEL 2: OFFICIAL BRAND WEBSITE (官网首页)
+       ========================================================= -->
+  <div id="siteHomeShell" class="site-shell active">
+    <header class="studio-header home-header">
+      <div class="brand-area">
+        <button class="brand-sticker" id="homeLogoBtn">
+          <span class="brand-en">SILICONLAB</span>
+          <span class="brand-zh">青少年 AI 作品集实验室</span>
+        </button>
+      </div>
+
+      <nav class="studio-nav home-nav" aria-label="官网导航">
+        <a class="nav-tab" href="#sec-why">品牌理念</a>
+        <a class="nav-tab" href="#sec-academies">三大年龄院系</a>
+        <a class="nav-tab" href="#sec-syllabus">13门课程总纲</a>
+        <a class="nav-tab" href="#sec-outcomes">学生成果</a>
+        <a class="nav-tab" href="#sec-faq">常见问题</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="book-trial-btn" id="openModalBtn">预约体验课</button>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <!-- L1: HERO BANNER -->
+      <section class="hero-section">
+        <div class="hero-left">
+          <div class="hero-eyebrow">SILICON VALLEY MAKER PEDAGOGY · 9–18 岁全链路培养</div>
+          <h1 class="hero-headline">青少年 AI 作品集实验室</h1>
+          <div class="hero-highlight-wrap">
+            <span class="hero-highlight">从想法到真实上线作品</span>
+          </div>
+          <p class="hero-desc">
+            告别死记硬背的过时编程课。在 SiliconLab，每个孩子都将完整走通 <strong>4 大成长阶段 · 13 门前沿核心模块</strong>，在适合自己年龄深度的专属院系里，亲手做出能公开访问的全栈应用、3D 打印实物与竞赛/申校级代表作。
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#sec-academies" class="hero-primary-cta">选择年龄 · 进入课程空间 ↗</a>
+            <a href="#sec-syllabus" class="hero-secondary-cta">查看 13 门课程大纲 ↓</a>
+          </div>
+
+          <div class="hero-stat-pills">
+            <span>四大阶段闭环</span>
+            <span>13 门全员必修</span>
+            <span>135 个前沿知识点</span>
+            <span>作品集 1.0 → 3.0</span>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <div class="hero-collage">
+            <!-- Polaroid 1: 3D Robot -->
+            <div class="hero-polaroid p-left">
+              <div class="hero-tape tape-stripe"></div>
+              <div class="hero-photo photo-warm">
+                <div class="photo-illustration">🤖</div>
+                <div class="photo-tag">Bambu 3D + ESP32</div>
+              </div>
+              <div class="hero-caption">3D 打印桌面 AI 伴侣</div>
+            </div>
+
+            <!-- Polaroid 2: Pixel Game / Web App -->
+            <div class="hero-polaroid p-right">
+              <div class="hero-photo photo-dark">
+                <div class="game-hud">
+                  <span>LVL 03</span><span>❤️❤️❤️</span>
+                </div>
+                <div class="game-screen-icon">👾</div>
+                <div class="game-btns">
+                  <i></i><i></i>
+                </div>
+              </div>
+              <div class="hero-caption">独立上线互动网页与游戏</div>
+            </div>
+
+            <div class="hero-sparkle">✦</div>
+            <div class="hero-bolt">⚡</div>
+            <div class="hero-shipped-stamp">SHIPPED!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- L2-1: BRAND PHILOSOPHY (为什么选择 SiliconLab) -->
+      <section class="home-section" id="sec-why">
+        <div class="sec-head">
+          <span class="sec-kicker">WHY SILICONLAB · 核心培养理念</span>
+          <h2 class="sec-title">不是教孩子“陪 AI 聊天”，而是成为驾驭 AI 的创造者</h2>
+        </div>
+        <div class="why-grid" id="homeWhyGrid"></div>
+      </section>
+
+      <!-- L2-2: THREE DEDICATED AGE ACADEMIES (三大专属年龄空间入口) -->
+      <section class="home-section academies-section" id="sec-academies">
+        <div class="sec-head center">
+          <span class="sec-kicker">THREE AGE ACADEMIES · 同课异构分院体系</span>
+          <h2 class="sec-title">
+            <span class="highlighter-inline">选择专属年龄空间（13 门核心课同课异构）</span>
+          </h2>
+          <p class="sec-sub">
+            三个年龄段均完整修读全部 13 个核心模块，不删减任何环节；点击进入对应院系，即可沉浸式浏览该年龄段专属的课程表达形式、7 步互动工坊与作品集标准。
+          </p>
+        </div>
+
+        <div class="academy-cards-grid">
+          <!-- Card 1: 9-12 -->
+          <article class="academy-portal-card card-cobalt" data-enter-tier="9-12">
+            <div class="pushpin" style="background:#1D4ED8"></div>
+            <div class="acad-age-chip light">9–12</div>
+            <h3 class="acad-age-title">9–12 岁</h3>
+            <div class="acad-name">少年创客院</div>
+            <p class="acad-desc">直觉动态图解 + 模块化拼装 + 即时画面与实体反馈，建立完整的数字造物全局观。</p>
+            <ul class="acad-points">
+              <li>约 20% 核心代码可见，零枯燥语法门槛</li>
+              <li>覆盖像素游戏、Bambu 3D 打印与首个公开小站</li>
+            </ul>
+            <div class="acad-bottom">
+              <button class="acad-enter-btn" data-enter-tier="9-12">进入空间 →</button>
+              <span class="acad-sticker-icon" aria-hidden="true">🤖</span>
+            </div>
+          </article>
+
+          <!-- Card 2: 12-15 -->
+          <article class="academy-portal-card card-pink" data-enter-tier="12-15">
+            <div class="pushpin" style="background:#EC4899"></div>
+            <div class="acad-age-chip dark">12–15</div>
+            <h3 class="acad-age-title">12–15 岁</h3>
+            <div class="acad-name">独立构建院</div>
+            <p class="acad-desc">规格驱动（PRD 先行）+ 结构化配置与代码对照 + 真实云数据库与多模态联调。</p>
+            <ul class="acad-points">
+              <li>约 50% 代码与 JSON 契约可控，掌握标准工作流</li>
+              <li>独立交付带账号鉴权、Figma 还原与自定义域名产品</li>
+            </ul>
+            <div class="acad-bottom">
+              <button class="acad-enter-btn" data-enter-tier="12-15">进入空间 →</button>
+              <span class="acad-sticker-icon" aria-hidden="true">🎮</span>
+            </div>
+          </article>
+
+          <!-- Card 3: 16+ -->
+          <article class="academy-portal-card card-lime" data-enter-tier="16+">
+            <div class="pushpin" style="background:#84CC16"></div>
+            <div class="acad-age-chip dark">16+</div>
+            <h3 class="acad-age-title">16 岁以上</h3>
+            <div class="acad-name">先锋架构院</div>
+            <p class="acad-desc">底层机制权衡 + 白盒工程防线 + 定量 Eval 评测基准，直指科创竞赛与名校 Maker 申请。</p>
+            <ul class="acad-points">
+              <li>80%+ 工程白盒透明，封装自定义 MCP 与 RAG 防线</li>
+              <li>冲击 App Store / Steam / Product Hunt 真实用户验证</li>
+            </ul>
+            <div class="acad-bottom">
+              <button class="acad-enter-btn" data-enter-tier="16+">进入空间 →</button>
+              <span class="acad-sticker-icon" aria-hidden="true">🚀</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- L2-3: FULL 4-PHASE 13-MODULE SYLLABUS OVERVIEW (13门课程体系总纲) -->
+      <section class="home-section" id="sec-syllabus">
+        <div class="sec-head">
+          <span class="sec-kicker">CURRICULUM ARCHITECTURE · 四大阶段全景大纲</span>
+          <h2 class="sec-title">4 大成长阶段 × 13 门全员必修核心模块</h2>
+          <p class="sec-sub">点击任意模块卡片，可选择年龄院系直接进入该课的 7 步互动课堂体验。</p>
+        </div>
+        <div class="syllabus-overview-grid" id="homeSyllabusGrid"></div>
+      </section>
+
+      <!-- L2-4: PORTFOLIO 1.0 -> 3.0 OUTCOMES (学生作品成果墙) -->
+      <section class="home-section" id="sec-outcomes">
+        <div class="sec-head-flex">
+          <div>
+            <span class="sec-kicker">STUDENT OUTCOMES · 作品集 1.0 → 3.0 真实交付</span>
+            <h2 class="sec-title">从第一个可玩原型，到有真实用户的跨界代表作</h2>
+          </div>
+          <div class="age-filter-group" id="homeShowcaseFilter">
+            <button class="age-pill active" data-hfilter="all">全部院系</button>
+            <button class="age-pill" data-hfilter="9-12">9–12岁 创客院</button>
+            <button class="age-pill" data-hfilter="12-15">12–15岁 构建院</button>
+            <button class="age-pill" data-hfilter="16+">16+ 架构院</button>
+          </div>
+        </div>
+        <div class="showcase-grid" id="homeShowcaseGrid"></div>
+      </section>
+
+      <!-- L2-5: FAQ -->
+      <section class="home-section faq-section" id="sec-faq">
+        <div class="sec-head center">
+          <span class="sec-kicker">FAQ · 家长与学生常见问答</span>
+          <h2 class="sec-title">关于分院学习与作品集交付的常见疑问</h2>
+        </div>
+        <div class="faq-list" id="homeFaqList"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="brand-sticker">
+            <span class="brand-en">SILICONLAB</span>
+            <span class="brand-zh">青少年 AI 作品集实验室</span>
+          </div>
+          <p class="footer-note">面向 9–18 岁青少年的硅谷工程制 AI 作品集课程体系 · 4 大阶段 · 13 门必修模块</p>
+        </div>
+        <div class="footer-links">
+          <button class="footer-link-btn" data-enter-tier="9-12">进入 9–12 岁少年创客院 ↗</button>
+          <button class="footer-link-btn" data-enter-tier="12-15">进入 12–15 岁独立构建院 ↗</button>
+          <button class="footer-link-btn" data-enter-tier="16+">进入 16+ 先锋架构院 ↗</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       LEVEL 3: DEDICATED AGE ACADEMY PORTAL (单一年龄院系独立空间)
+       ========================================================= -->
+  <div id="sitePortalShell" class="site-shell">
+    <header class="portal-header" id="portalHeader">
+      <div class="portal-left">
+        <button class="portal-back-home" id="backToHomeBtn">← 返回官网首页</button>
+
+        <!-- Prominent Academy Space Identity Capsule + Dropdown Switcher -->
+        <div class="space-capsule-wrap" id="spaceCapsuleWrap">
+          <div class="space-capsule" id="spaceCapsule">
+            <span class="space-current-text" id="spaceCurrentText">当前空间：9–12 岁 · 少年创客院</span>
+            <button class="space-switch-trigger" id="spaceSwitchTrigger" aria-expanded="false">
+              切换院系 ▾
+            </button>
+          </div>
+
+          <div class="space-dropdown" id="spaceDropdown" role="menu">
+            <button class="space-drop-item" data-switch-tier="9-12">
+              <span class="drop-dot dot-cobalt"></span>
+              <div>
+                <strong>9–12 岁 · 少年创客院</strong>
+                <span>直觉图解 · 模块拼装 · 即时可见作品</span>
+              </div>
+            </button>
+            <button class="space-drop-item" data-switch-tier="12-15">
+              <span class="drop-dot dot-pink"></span>
+              <div>
+                <strong>12–15 岁 · 独立构建院</strong>
+                <span>规格先行 · 全栈数据 · 多模态联调</span>
+              </div>
+            </button>
+            <button class="space-drop-item" data-switch-tier="16+">
+              <span class="drop-dot dot-lime"></span>
+              <div>
+                <strong>16 岁以上 · 先锋架构院</strong>
+                <span>底层机制 · 安全评测 · 竞赛申校代表作</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pure Intra-Space Tabs -->
+      <nav class="portal-tabs" aria-label="院系空间导航">
+        <button class="portal-tab active" data-ptab="map">13门课程地图</button>
+        <button class="portal-tab" data-ptab="workshop">七步互动课堂</button>
+        <button class="portal-tab" data-ptab="cases" id="portalCasesTab">本院作品案例</button>
+      </nav>
+    </header>
+
+    <main class="canvas-stage">
+      <!-- Portal Tab A: 该年龄院系专属 13 门课程地图 -->
+      <section class="portal-view active" id="pview-map">
+        <div class="board-toolbar">
+          <div class="board-heading-wrap">
+            <h1 class="board-title" id="portalMapHeading">少年创客院 · 13 门必修课程体系地图</h1>
+            <p class="board-subtitle" id="portalMapSub"></p>
+          </div>
+        </div>
+
+        <div class="board-grid">
+          <div class="pinboard-canvas">
+            <svg class="board-arrows" viewBox="0 0 860 660" fill="none" aria-hidden="true">
+              <path d="M 398 118 C 425 96, 444 96, 466 112" stroke="#1E1E22" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M 455 103 L 468 113 L 453 118" stroke="#1E1E22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+              <path d="M 38 265 C 14 300, 18 338, 46 364" stroke="#1E1E22" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M 42 350 L 48 365 L 32 362" stroke="#1E1E22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+              <path d="M 476 286 C 446 306, 434 328, 424 358" stroke="#1E1E22" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M 418 344 L 423 360 L 434 350" stroke="#1E1E22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+              <path d="M 404 510 C 430 526, 448 526, 472 512" stroke="#1E1E22" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M 459 508 L 474 511 L 465 524" stroke="#1E1E22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <div class="phases-grid" id="phasesGrid"></div>
+          </div>
+
+          <aside class="zine-sheet-stack" id="zineSheet"></aside>
+        </div>
+      </section>
+
+      <!-- Portal Tab B: 该年龄院系专属 7 步互动课堂 (支持全部 01–13 课) -->
+      <section class="portal-view" id="pview-workshop">
+        <div class="lesson-wrap" id="lessonRoot"></div>
+      </section>
+
+      <!-- Portal Tab C: 该年龄院系同龄学生作品案例 (1.0 -> 3.0) -->
+      <section class="portal-view" id="pview-cases">
+        <div class="board-toolbar">
+          <div class="board-heading-wrap">
+            <h1 class="board-title" id="portalCasesHeading">本院同龄人作品案例（1.0 → 3.0）</h1>
+            <p class="board-subtitle">看看同一年龄院系的同学走通 13 门核心课后做出的真实代表作</p>
+          </div>
+        </div>
+        <div class="showcase-grid" id="portalCasesGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Trial Class Booking Modal -->
+  <div class="modal-backdrop" id="trialModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="washi-strip washi-lime"></div>
+      <button class="modal-close" id="closeModalBtn" aria-label="关闭弹窗">✕</button>
+      <h3 class="modal-title" id="modalTitle">预约 1v1 作品集诊断与互动体验课</h3>
+      <p class="modal-sub">选择孩子的年龄段与感兴趣方向，导师将为你匹配对应院系的体验工坊。</p>
+      <form id="trialForm" class="trial-form">
+        <label>
+          <span>学生昵称 / 姓名</span>
+          <input type="text" required placeholder="例如：Leo 同学" />
+        </label>
+        <label>
+          <span>所在年龄院系</span>
+          <select id="modalTierSelect">
+            <option value="9-12">9–12 岁 · 少年创客院</option>
+            <option value="12-15">12–15 岁 · 独立构建院</option>
+            <option value="16+">16 岁以上 · 先锋架构院</option>
+          </select>
+        </label>
+        <label>
+          <span>家长联系微信或手机号</span>
+          <input type="text" required placeholder="方便发送体验课链接与评估报告" />
+        </label>
+        <button type="submit" class="cta-tangerine">提交预约 · 领取分院学习路线图 →</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-sticker" id="toastSticker" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js?v=5"></script>
+</body>
+</html>
