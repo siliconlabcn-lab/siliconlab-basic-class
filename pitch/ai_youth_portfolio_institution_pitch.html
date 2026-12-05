@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>灵感编译 · AI 教育合作机构宣讲会 — 机构赋能与商业合作演讲稿</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e40af;
+      --primary-hover: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --indigo: #3730a3;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --emerald: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --slate-bg: #f1f5f9;
+      --dark-card: #0f172a;
+      --dark-card-border: #f59e0b;
+      --sidebar-w: 300px;
+      --body-size: 16.5px;
+      --body-line: 1.85;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: var(--body-line);
+      font-size: var(--body-size);
+    }
+
+    body.teleprompter-mode {
+      --body-size: 20px;
+      --body-line: 1.95;
+      background: #ffffff;
+    }
+
+    body.teleprompter-mode .fact-card,
+    body.teleprompter-mode .prep-only {
+      display: none !important;
+    }
+
+    body.teleprompter-mode .speech-canvas {
+      max-width: 900px;
+      box-shadow: none;
+      border-color: transparent;
+      padding: 24px 36px 80px;
+    }
+
+    /* Top Utility Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .topbar-badge {
+      background: var(--dark-card);
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .btn-mode.is-teleprompter {
+      background: var(--dark-card);
+      color: #ffffff;
+      border-color: var(--dark-card);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 28px;
+      padding: 28px 24px 64px;
+      align-items: start;
+    }
+
+    /* Left Sidebar TOC */
+    .toc-sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .toc-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 12px 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      transition: background 0.15s ease, color 0.15s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .toc-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      border-left-color: var(--primary);
+    }
+
+    .toc-h2 {
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .toc-h3 {
+      padding-left: 22px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Main Reading Canvas */
+    .speech-canvas {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 44px 52px 64px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+      min-width: 0;
+    }
+
+    /* Cover Header */
+    .hero-header {
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      background: var(--dark-card);
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    h1.doc-title {
+      font-size: 31px;
+      line-height: 1.3;
+      margin: 0 0 8px;
+      color: #0f172a;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-subtitle {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 12px;
+    }
+
+    .doc-meta-line {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 14.5px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .data-table th {
+      background: #eef2ff;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 2px solid #c7d2fe;
+    }
+
+    .data-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Notice Box */
+    .notice-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 34px;
+      font-size: 14.5px;
+      color: #1e3a8a;
+    }
+
+    /* H2 */
+    h2.sec-h2 {
+      margin: 44px 0 18px;
+      padding: 12px 16px;
+      background: var(--slate-bg);
+      border-left: 6px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: 22px;
+      line-height: 1.4;
+      color: #0f172a;
+      font-weight: 800;
+      scroll-margin-top: 84px;
+    }
+
+    /* H3 */
+    h3.sec-h3 {
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      font-size: 18.5px;
+      line-height: 1.45;
+      color: #1e293b;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      scroll-margin-top: 84px;
+    }
+
+    .h3-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .module-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    /* H4 */
+    h4.sec-h4 {
+      margin: 20px 0 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+
+    ul, ol {
+      margin: 0 0 18px;
+      padding-left: 24px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    /* Fact Card */
+    .fact-card {
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      border-left: 5px solid var(--indigo);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 14px 0 22px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .fact-card-header {
+      font-weight: 800;
+      color: #312e81;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .fact-card blockquote {
+      margin: 10px 0;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border-left: 3px solid #6366f1;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #1e1b4b;
+    }
+
+    /* Quote Card (🔥 金句 Highlight) */
+    .highlight-quote {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-left: 6px solid var(--dark-card-border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 24px 0;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .highlight-quote-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fbbf24;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .highlight-quote-text {
+      font-size: 1.15em;
+      line-height: 1.65;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    /* Stage Cue Box */
+    .stage-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+      color: #78350f;
+      font-size: 14.5px;
+    }
+
+    /* Inline Stage Cue Pill */
+    .cue {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      font-size: 0.8em;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin: 0 4px;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+
+    /* Verbatim Quote Block inside Speech */
+    .speech-quote {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      border-radius: 0 10px 10px 0;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* Safety / Compliance Box */
+    .safety-card {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-left: 5px solid var(--emerald);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0 22px;
+      color: #064e3b;
+      font-size: 15px;
+    }
+
+    .qa-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .qa-q {
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .core-lines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .core-line-card {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      border-top: 4px solid #3b82f6;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 36px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .toc-sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .speech-canvas {
+        padding: 28px 22px 48px;
+      }
+
+      h1.doc-title {
+        font-size: 24px;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Print / PDF */
+    @media print {
+      .topbar,
+      .toc-sidebar {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        font-size: 11pt;
+        line-height: 1.65;
+      }
+
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .speech-canvas {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .highlight-quote,
+      .core-line-card {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1.5px solid #f59e0b;
+        border-left: 6px solid #f59e0b;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .highlight-quote-label {
+        color: #b45309 !important;
+      }
+
+      .highlight-quote-text {
+        color: #0f172a !important;
+      }
+
+      .fact-card,
+      .stage-box,
+      .notice-box,
+      .safety-card,
+      .qa-card,
+      .data-table {
+        break-inside: avoid;
+      }
+
+      h2.sec-h2,
+      h3.sec-h3 {
+        break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-badge">灵感编译 · 机构合作宣讲会</span>
+      <span class="topbar-title">AI 素养教育赋能与区域共创 · 通用旗舰版演讲稿</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-mode" id="modeToggleBtn">
+        <span id="modeToggleIcon">🎤</span>
+        <span id="modeToggleText">切换为：纯净提词模式</span>
+      </button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">
+        🖨️ 打印 / 导出 PDF
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc-sidebar" aria-label="宣讲大纲导航">
+      <div class="toc-heading">机构宣讲导航</div>
+      <ul class="toc-list" id="tocList">
+        <li><a class="toc-link toc-h2" href="#sec-overview">宣讲结构总表</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-opening">开场｜行业拐点与窗口已开</a></li>
+
+        <li><a class="toc-link toc-h2" href="#sec-1">第一章｜政策红利 × 窄口径真实盘</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-1-1">1.1 政策演进与窄口径真实市场盘</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-1-2">1.2 职场断梯与家长决策重构</a></li>
+
+        <li><a class="toc-link toc-h2" href="#sec-2">第二章｜竞品格局与高客单逻辑</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-2-1">2.1 行业四类玩家与生态位真空</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-2-2">2.2 培养 AI Native 全栈通才</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-2-3">2.3 产品阶梯与三档定价体系</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-2-4">2.4 四阶段成长与可视化档案</a></li>
+
+        <li><a class="toc-link toc-h2" href="#sec-3">第三章｜双轮协同与五大赋能</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-3-1">3.1 总部与机构三栏权责分工</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-3-2">3.2 总部五大赋能中心服务包</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-3-3">3.3 机构成本结构透明对照</a></li>
+
+        <li><a class="toc-link toc-h2" href="#sec-4">第四章｜交付护城河与招生闭环</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-4-1">4.1 六大交付、师资与五维督导</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-4-2">4.2 五步招生漏斗与招宣武器</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-4-3">4.3 学生年度竞赛（规划机制）</a></li>
+
+        <li><a class="toc-link toc-h2" href="#sec-5">第五章｜算账与四重收益机制</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-5-1">5.1 课程分成：75% / 25% 与账目规则</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-5-2">5.2 规模奖：3% / 5% / 7% 阶梯返点</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-5-3">5.3 城市分级区域授权（选配）</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-5-4">5.4 首期 5% 股权激励池（规划）</a></li>
+
+        <li><a class="toc-link toc-h2" href="#sec-6">第六章｜风控、合规与长期主义</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-6-1">6.1 未成年人保护与四重防线</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-6-2">6.2 经营合作四条铁律与闸门</a></li>
+
+        <li><a class="toc-link toc-h2" href="#sec-ending">结尾｜首发试点与启动路径</a></li>
+        <li><a class="toc-link toc-h2 prep-only" href="#sec-qa">附 1｜机构高频尖锐问题 PR 应答</a></li>
+        <li><a class="toc-link toc-h2 prep-only" href="#sec-checklist">附 2｜宣讲前内容与法务核验清单</a></li>
+        <li><a class="toc-link toc-h2 prep-only" href="#sec-slogans">附 3｜传播核心表达与控场心法</a></li>
+      </ul>
+    </aside>
+
+    <main class="speech-canvas">
+      <header class="hero-header">
+        <div class="brand-eyebrow">深圳市灵感编译教育科技有限公司 · 灵感编译 机构合作与区域赋能宣讲会</div>
+        <h1 class="doc-title">面向合作机构的 Pitching 完整演讲稿</h1>
+        <div class="doc-subtitle">以 AI 素养教育，培养 AI Native 人才 ｜ 从学习者到创造者，让每个孩子都能被世界看到</div>
+        <div class="doc-meta-line">建议宣讲时长：25–30 分钟 ｜ 通用旗舰版（含窄口径市场数据、去品牌化竞品格局、商业分成与合规核验）</div>
+      </header>
+
+      <h2 class="sec-h2" id="sec-overview">宣讲结构总表</h2>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 17%;">环节</th>
+            <th>核心内容</th>
+            <th style="width: 24%;">PR 目标</th>
+            <th style="width: 15%;">建议时长</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>开场</strong></td><td>行业拐点：传统教培旧品类失血，AI 素养教育窗口已开</td><td>破冰共情，建立行业同盟感</td><td>约 2–3 分钟</td></tr>
+          <tr><td><strong>第一章</strong></td><td>政策红利 × 窄口径真实市场盘：为什么现在必须切入？</td><td>拒绝虚胖大盘，用窄口径与低集中度论证确定性</td><td>约 3 分钟</td></tr>
+          <tr><td><strong>第二章</strong></td><td>行业四类玩家格局、产品设计与 19,800–39,800 元/年高客单逻辑</td><td>切出生态位真空，打消“拼免费工具/卖不动”顾虑</td><td>约 4 分钟</td></tr>
+          <tr><td><strong>第三章</strong></td><td>双轮协同与五大赋能：总部扛重后端，机构跑轻前端</td><td>亮出权责分工与成本结构，消除重资产担忧</td><td>约 5 分钟</td></tr>
+          <tr><td><strong>第四章</strong></td><td>交付护城河与招生闭环：破解师资难与招生转化</td><td>证明“师资可复制、招生有武器、竞赛有势能”</td><td>约 4 分钟</td></tr>
+          <tr><td><strong>第五章</strong></td><td>算账与四重收益机制：75% 分成、返点、区域授权与股权规划</td><td>把账算透，同时严守合同与合规边界</td><td>约 5 分钟</td></tr>
+          <tr><td><strong>第六章</strong></td><td>风控、合规与长期主义底线：绝不赚“快招加盟”的钱</td><td>用克制与透明反客为主，赢取正规机构信任</td><td>约 2–3 分钟</td></tr>
+          <tr><td><strong>结尾</strong></td><td>首发城市种子机构招募与三步试点启动路径</td><td>收口于低门槛小步验证，促成会后算账与试点</td><td>约 2 分钟</td></tr>
+        </tbody>
+      </table>
+
+      <div class="notice-box">
+        <strong>模块化使用说明：</strong>本稿为「通用旗舰版」，完整覆盖单店协同交付与区域授权机制。<strong>若现场受众以单店校长为主</strong>，宣讲至第 5 章时可重点讲透 <code>5.1（75%/25% 基础分成）</code> 与 <code>5.2（阶梯返点）</code>，略讲或跳过 <code>5.3（区域一级/二级授权）</code>；<strong>若面谈多校区老板或城市合伙人</strong>，则完整保留 <code>5.3</code> 与 <code>5.4（首期 5% 股权激励规划）</code>。所有规划机制均已内置严格合规措辞。
+      </div>
+
+      <!-- OPENING -->
+      <h2 class="sec-h2" id="sec-opening">开场｜行业拐点：传统教培旧品类失血，AI 素养教育窗口已开</h2>
+
+      <h4 class="sec-h4">0.1 【演讲逐字稿】</h4>
+
+      <p>各位校长、机构创始人、教育行业的同仁们，大家好！</p>
+
+      <p>非常感谢大家抽出时间来到<strong>灵感编译</strong>的交流现场。在座绝大多数都是在教培和素质教育一线摸爬滚打多年的实战派，所以今天我不绕弯子，也不讲空泛的行业报告——我想先请各位用 10 秒钟，在心里回答一个非常扎心的问题：<span class="cue">[语速沉稳，目光平视在座负责人]</span></p>
+
+      <p><strong>过去两年，你们校区里最难卖的新课是什么？最难涨价、续费最容易流失的，又是哪一类课程？</strong></p>
+
+      <p><span class="cue">[停顿 2–3 秒，观察台下点头反馈]</span></p>
+
+      <p>很多合作机构的校长私下跟我倒过苦水：传统的学科类外延走不通了，普通素质课同质化卷到地板价；甚至连前几年最火的传统少儿编程课，现在家长只要一比价就砍价。为什么？因为家长自己每天都在用大模型写方案、写代码——他们心里门清：<strong>AI 三秒钟就能生成的基础语法和积木模板，为什么还要让孩子花一两年去死记硬背？</strong></p>
+
+      <p>但另一方面，各位也一定看到了一个强烈的反差：家长对“孩子未来能不能适应 AI 时代”的焦虑不仅没有减少，反而达到了顶峰。<strong>不是家长不愿意为教育花钱了，而是家长不再愿意为“工业时代的旧地图”买单了。</strong></p>
+
+      <div class="highlight-quote">
+        <div class="highlight-quote-label">🔥 金句 Highlight · 建议单页大字 PPT，停顿 2 秒</div>
+        <p class="highlight-quote-text">淘汰传统教培的从来不是同行价格战，而是家长认知升级后，对旧品类的集体用脚投票。</p>
+      </div>
+
+      <p>正是在这样的行业拐点上，我们创立了<strong>灵感编译</strong>。我们的定位非常清晰：面向中小学生的 AI 素养与创造力成长平台，同时为教育机构提供可复制的 AI 教育课程与运营赋能。我们的核心价值表达就两句话：<strong>“教孩子用 AI 创造，而不止于使用 AI”</strong>，以及——<strong>“以 AI 素养教育，培养 AI Native 人才。”</strong></p>
+
+      <p>今天坐在台下，大家最关心的其实只有四个问题：<strong>这个赛道到底有没有长期红利？这门课家长买不买单？你们怎么帮我解决师资和招生？以及，合作到底怎么分钱、风控怎么守？</strong>接下来 25 分钟，我一页一页把底牌摊开，把账算到小数点后给各位看。</p>
+
+      <!-- CHAPTER 1 -->
+      <h2 class="sec-h2" id="sec-1">第一章｜政策红利 × 窄口径真实盘：为什么现在是机构切入 AI 教育的最佳窗口？</h2>
+
+      <h3 class="sec-h3" id="sec-1-1">
+        <span class="h3-num">1.1</span>
+        <span>政策演进与窄口径真实市场盘（拒绝虚胖大盘）</span>
+      </h3>
+
+      <div class="fact-card">
+        <div class="fact-card-header">1.1.1 📌 深度资料锚点（2017–2030 政策文号与 A/B/C/D 四级市场口径红线）</div>
+        <ol>
+          <li><strong>顶层定调与时间表：</strong>2017 年国务院印发《新一代人工智能发展规划》（国发〔2017〕35号）；2022 年信息科技独立成科；2023 年 5 月教育部等十八部门明确在“双减”中做好<strong>科学教育加法</strong>；<strong>2024 年 11 月 20 日</strong>教育部办公厅印发《关于加强中小学人工智能教育的通知》（<strong>教基厅函〔2024〕32 号</strong>），首次定调<strong>“力争到 2030 年前在中小学基本普及人工智能教育”</strong>。</li>
+          <li><strong>2025 年中美同频与权威标准：</strong>2025 年 4 月美国白宫签署第 14277 号行政令并启动“总统 AI 挑战赛”；同月 <strong>4 月 16 日</strong>我国发布《教育部等九部门关于加快推进教育数字化的意见》（<strong>教办〔2025〕3号</strong>），要求全面推进智能化；<strong>2025 年 5 月</strong>教育部发布《中小学人工智能通识教育指南（2025年版）》与《中小学生成式人工智能使用指南（2025年版）》，明确要求：
+            <blockquote>“小学阶段禁止学生独自使用开放式内容生成功能，教师可在课内适当使用辅助教学；初中阶段可适度探索生成内容的逻辑性分析；高中阶段允许结合技术原理开展探究性学习。”</blockquote>
+          </li>
+          <li><strong>地方课时落地：</strong>2025 年秋季起，北京市明确全市中小学全面开展 AI 通识教育（<strong>每学年不少于 8 课时</strong>）；广东省部署小学 1–4 年级不少于 6 课时/年、5–6 年级不少于 10 课时/年、初高中不少于每两周 1 课时。</li>
+          <li><strong>A/B/C/D 四级市场口径速览与「勿混用」红线：</strong>
+            <table class="data-table" style="margin: 10px 0 6px;">
+              <thead>
+                <tr>
+                  <th style="width: 17%;">口径层级</th>
+                  <th>数据与出处</th>
+                  <th style="width: 38%;">上屏与口径边界要求</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>A 窄口径</strong><br>（主推上屏）</td>
+                  <td>多鲸《2024 少儿编程教育行业发展趋势报告》：2024 年中国少儿编程约 <strong>488 亿元</strong>（2023 约 420 亿 → 2027 基线约 686 亿，CAGR 约 13%；渗透率 3%–5%，按客单 6,000 元/年估算）</td>
+                  <td>属校外兴趣/正价培训盘（含编程培训），<strong>≠ 校内信息化，≠ 纯 AI 素养课独立 TAM</strong>（上屏必须脚注说明）</td>
+                </tr>
+                <tr>
+                  <td><strong>B 相邻宽口径</strong><br>（一句+注明）</td>
+                  <td>艾瑞《2024 年青少年 STEAM 教育研究报告》：2024 年中国 STEAM 约 <strong>647.1 亿元</strong> → 2029e 约 1,015.1 亿元（CAGR 约 9.4%；<strong>行业前五集中度 CR5 仅约 10%–15%</strong>）</td>
+                  <td>含软件编程、硬件编程与科学素养三类，宽于灵感编译；<strong>CR5 极低证明无垄断寡头</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>C 过宽口径</strong><br>（禁止当盘）</td>
+                  <td>多鲸 2025《AI 赋能教育》AI+教育超 700 亿元；艾瑞 2026《中国 GenAI+教育》约 3,442 亿元；全球教育约 10 万亿美元</td>
+                  <td>含校内信息化、高校与学习硬件，<strong>严禁写成灵感编译市场盘</strong>，仅作备课防坑警示</td>
+                </tr>
+                <tr>
+                  <td><strong>D 海外宽口径</strong><br>（慎用数字）</td>
+                  <td>公开市场报告称全球 AI in Education 2024 约 USD 2.21B → 2030 约 USD 5.82B（CAGR 17.5%）</td>
+                  <td>多为学校/机构软件采购；海外课后 AI 兴趣班独立规模及中国纯 AI 素养独立 TAM <strong>目前均未核到</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <span style="font-size:13px; color:#4338ca;"><em>行业推演提示（非已核数字）：若部分编程逐步转入校内必修，纯兴趣班增速可能放缓，但校外机构对标准化 SOP 与深度作品实践外包的需求将随之上升。</em></span>
+          </li>
+        </ol>
+      </div>
+
+      <h4 class="sec-h4">1.1.2 【演讲逐字稿】</h4>
+
+      <p>做教育生意，第一条铁律就是看懂政策与真实盘面——<strong>合规的赛道才能跑长坡，虚胖的数字骗得了外行，骗不了在座一线校长。</strong><span class="cue">[语气干练，像合伙人复盘]</span></p>
+
+      <p>我们先看政策底盘。从 2023 年十八部门在“双减”中做好<strong>科学教育加法</strong>，到 <strong>2024 年 11 月</strong>教育部印发《关于加强中小学人工智能教育的通知》（教基厅函〔2024〕32 号）首次定调<strong>“2030 年前基本普及”</strong>；再到 <strong>2025 年 4 月 16 日</strong>九部门联合发布教办〔2025〕3号推进智能化，5 月发布《通识教育指南》和《生成式 AI 使用指南》；随后北京每学年不少于 8 课时、广东小学 6 到 10 课时的校内课表已经落地。</p>
+
+      <p>很多人拿着政策，喜欢上台甩一张“AI+教育七百亿甚至三千多亿”的大饼图。但各位都是行内人，心里清楚那里面绝大部分是学校信息化、高校招标和学习机硬件，跟我们校外机构没有一毛钱关系。<strong>灵感编译坚持只跟各位算最真实的窄口径账：</strong></p>
+
+      <ul>
+        <li>看<strong>窄口径</strong>：据多鲸报告估算，2024 年中国少儿编程兴趣培训盘约 <strong>488 亿元</strong>，但正价课渗透率仅 <strong>3% 到 5%</strong>（注：这是含编程培训的校外兴趣盘，不等于校内信息化，也不等于纯 AI 素养独立盘）；</li>
+        <li>看<strong>相邻盘</strong>：据艾瑞研究报告，2024 年中国青少年 STEAM 教育约 <strong>647.1 亿元</strong>，预计 2029 年突破千亿；更重要的是这份报告揭示了一个关键结构——<strong>整个赛道前五名加起来的市场集中度（CR5）只有 10%–15%！</strong></li>
+      </ul>
+
+      <p>各位校长，把“政策时间线”和“窄口径数据”叠在一起看，结论就极其清晰了：<strong>几百亿的真实校外需求、不到 5% 的极低渗透率、再加上 CR5 只有 10%–15% 毫无垄断寡头</strong>；而校内每学年 8 到 10 课时的通识普及，又根本承接不了家长对“规范用 AI + 深度项目作品集”的高阶诉求。<strong>这个尚未被巨头垄断的校外结构性缺口，就是留给本地机构与专业赋能平台定义品类、抢占第一心智的黄金窗口。</strong></p>
+
+      <h3 class="sec-h3" id="sec-1-2">
+        <span class="h3-num">1.2</span>
+        <span>职场“断梯困境”与科技巨头早培信号：为什么家长愿意为高阶能力付费？</span>
+      </h3>
+
+      <div class="fact-card">
+        <div class="fact-card-header">1.2.1 📌 深度资料锚点（斯坦福就业数据、大厂早培与“过拟合”警示）</div>
+        <ul>
+          <li><strong>斯坦福数字经济实验室（2025–2026）：</strong>追踪全美薪酬数据发现，生成式 AI 普及后，<strong>22–25 岁年轻软件开发者就业规模骤降约 20%</strong>，而 35–49 岁资深架构师保持稳定，被称为<strong>“断梯困境（The Broken Ladder）”</strong>。Anthropic CEO Dario Amodei 亦直言，工程核心已转向“编排 AI 智能体”。</li>
+          <li><strong>科技巨头早培下沉至中学：</strong>2025 年 10 月 9 日张一鸣联合上海交大俞勇成立<strong>知春创新中心</strong>（面向 16–18 岁青少年全职研究培养），张一鸣在现场借<strong>“过拟合（Overfit）”</strong>警示：<em>“有的人才可能专业知识扎实，也有‘高精准’的技能，但面对创新任务就不行了。”</em>同期腾讯联合清华连续举办七届<strong>犀牛鸟中学科学人才培养计划</strong>（面向 8–12 年级）。</li>
+        </ul>
+      </div>
+
+      <h4 class="sec-h4">1.2.2 【演讲逐字稿】</h4>
+
+      <p>政策之外，家长端还有一股更强烈的付费驱动力——<strong>16 年的静态知识培养周期，正在撞上每 6 个月迭代一代的指数级人工智能。</strong></p>
+
+      <p>斯坦福数字经济实验室追踪了 2022 到 2026 年的真实就业数据：AI 普及后，资深工程师岗位稳中有升，但 <strong>22 到 25 岁年轻程序员的就业规模骤降了大约 20%</strong>。只靠机械写基础代码、做简单执行吃饭的那第一级职场台阶正在消失。连张一鸣在 2025 年 10 月创办知春创新中心、面向 16 到 18 岁青少年招募预备研究员时，都一针见血地用了一个 AI 词——<strong>教育“过拟合（Overfit）”</strong>：死记硬背标准题库练出“高精准做题肌肉”，遇到真实未知任务就彻底失效。</p>
+
+      <p>这套我们打磨好的产业洞察和政策原文，正是灵感编译帮大家去跟家长做宣讲、做转化的核心底层逻辑——<strong>我们不贩卖廉价焦虑，我们用国家文件、斯坦福数据和名企早培趋势，帮家长完成一次彻底的认知升维。</strong></p>
+
+      <!-- CHAPTER 2 -->
+      <h2 class="sec-h2" id="sec-2">第二章｜行业格局、产品设计与高客单逻辑：凭什么支撑 19,800–39,800 元/年？</h2>
+
+      <h3 class="sec-h3" id="sec-2-1">
+        <span class="h3-num">2.1</span>
+        <span>行业四类玩家格局与生态位真空：我们不做“另一家 C 端编程品牌”</span>
+      </h3>
+
+      <h4 class="sec-h4">2.1.1 【演讲逐字稿】</h4>
+
+      <p>看到这里，各位老板一定会问一个最核心的问题：“既然赛道成立，那市面上已有那么多玩家，灵感编译到底卡在哪个生态位，才不会陷入同质化血拼？”</p>
+
+      <p>其实把当前市场上的参与方按<strong>“谁来付费、交付什么”</strong>切一刀，格局瞬间清晰，完全不存在正面撞车：<span class="cue">[切换至四类玩家对比表，目光沉稳]</span></p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">市场参与类型</th>
+            <th style="width: 30%;">典型交付形态</th>
+            <th>与灵感编译的本质差异</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>校外 C 端编程/AI 正价课大品牌</strong></td>
+            <td>课程 + 图形化/代码工具 + 直营班课或在线互动课 + 赛事</td>
+            <td>强在流量获客与重直营/在线闭环，本质上是与本地机构争抢 C 端生源，而不是帮本地机构赚钱</td>
+          </tr>
+          <tr>
+            <td><strong>软硬结合创客与机器人平台</strong></td>
+            <td>硬件教具 + 配套编程软件 + 创客进校项目</td>
+            <td>重硬件与进校项目交付；若普通机构盲目引入，极易背上沉重的硬件库存与售后包袱</td>
+          </tr>
+          <tr>
+            <td><strong>校内 AI 通识信息化方案商</strong></td>
+            <td>校内教材 + 实验平台 + 教学具 + 校内师训</td>
+            <td>服务学校与教育局采购开课，与校外机构兴趣赋能<strong>非同一采购主体</strong>，也绝不把校内试点混作我们的客户盘</td>
+          </tr>
+          <tr>
+            <td><strong>国际公益 K-12 课标与免费工具</strong></td>
+            <td>免费校内教案、公开网页作品社区或无代码模型体验工具</td>
+            <td>适合做素养标准参照与单点演示，但<strong>不包含商业机构所需的招生、交付与经营 SOP</strong></td>
+          </tr>
+          <tr style="background:#eff6ff;">
+            <td><strong>灵感编译（我们的卡位）</strong></td>
+            <td><strong>课程系统 + 真实可用 AI 作品实践 + 可复制机构经营 SOP</strong></td>
+            <td><strong>不与本地机构抢 C 端流量，不压重硬件库存，也不去抢校内信息化标书——专注把高客单交付引擎装进合作机构现有校区</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sec-h3" id="sec-2-2">
+        <span class="h3-num">2.2</span>
+        <span>产品哲学差异化：绝不做“半年就过时的工具速成班”</span>
+      </h3>
+
+      <div class="fact-card">
+        <div class="fact-card-header">2.2.1 📌 全球青少年创客参照（Zach Yadegari / Cal AI, 2024–2026 合规提炼）</div>
+        <ul>
+          <li>纽约长岛高中生 Zach Yadegari 7 岁从改写游戏起步，14 岁搭建校园站点服务超 500 万用户；17 岁时因健身手动记热量太麻烦，调用视觉大模型 API 上线 <strong>Cal AI</strong>，2026 年初被行业巨头收购。</li>
+          <li><strong>B 端/C 端统一合规提炼：</strong>我们绝不鼓励未成年人退学或违规经商，而是将其成功基因转化为课堂可复制的<strong>“OPC 一人独立创造力启蒙 / 迷你产品经理思维”</strong>——即<strong>真实痛点自驱、AI 工具杠杆、公开验证与持续迭代</strong>。</li>
+        </ul>
+      </div>
+
+      <h4 class="sec-h4">2.2.2 【演讲逐字稿】</h4>
+
+      <p>第二个问题紧接着就来了：<strong>“现在市面上教孩子用几个工具画图、写提示词的课，卖三千块家长都觉得网上免费视频也能学，你们凭什么敢定到上万甚至近四万的年费？”</strong></p>
+
+      <p>这个问题问到了商业本质。<strong>卖单个软件操作，半年软件一升级课程就报废，客单价永远拉不上去。</strong></p>
+
+      <p>灵感编译不卖软件操作，也不培养只会“拿 AI 抄答案”的学生。我们的教育主轴，是围绕国家指南确立的四个递进能力——<strong>AI 认知能力 → AI 应用能力 → AI 创造能力 → 面向未来的综合能力</strong>——把孩子培养成具备<strong>“AI 思维 × 商业与用户思维 × 工程思维”</strong>的 <strong>AI Native 全栈通才</strong>。</p>
+
+      <p>我们把硅谷和全球新生代创客的素养基因，比如 17 岁从自身痛点出发做出爆款应用的实战逻辑，合规地提炼为<strong>“OPC 一人独立创造力启蒙”</strong>——不是教未成年人开公司赚钱，而是引导孩子像一位迷你产品经理和架构师那样，从身边真实的痛点出发，指挥 AI 协作团队写出需求、做出原型、排查报错、公开路演并接受真实用户反馈。</p>
+
+      <h3 class="sec-h3" id="sec-2-3">
+        <span class="h3-num">2.3</span>
+        <span>三档年度定价矩阵与钩子产品设计</span>
+      </h3>
+
+      <h4 class="sec-h4">2.3.1 【演讲逐字稿】</h4>
+
+      <p>围绕这套能力体系，我们为合作机构设计了清晰、好卖、可逐级升级的产品阶梯：<span class="cue">[切换至产品与定价矩阵页，语速清晰]</span></p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">方案层级</th>
+            <th>产品构成与交付内容</th>
+            <th style="width: 28%;">价格定位与核算口径</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>体验 / 诊断钩子</strong></td>
+            <td>AI 素养测评、90 分钟作品体验课、品牌家长说明会，让孩子当场做出首个可见小作品</td>
+            <td><strong>免费或低门槛</strong>（由试点城市获客与体验成本确定，专为高转化引流）</td>
+          </tr>
+          <tr>
+            <td><strong>年度成长产品</strong><br><span style="font-size:12px; color:#64748b;">（核心现金牛）</span></td>
+            <td>AI 基础素养、四阶段递进项目实战、认证导师定期点评、个人作品成长档案、家长阶段报告</td>
+            <td><strong>19,800 元/年</strong>（基准档）<br><strong>29,800 元/年</strong> / <strong>39,800 元/年</strong><br><span style="font-size:12.5px; color:#475569;">按进阶内容深度定价；基准含配套学习设备与合理 Token 额度配置</span></td>
+          </tr>
+          <tr>
+            <td><strong>进阶专项与营地</strong></td>
+            <td>智能体 / 应用深度创作、项目深化冲刺、作品公开展示及寒暑假集训营</td>
+            <td>按实际课时、导师与工具成本另行测试定价，<strong>绝不捆绑虚假升学承诺</strong></td>
+          </tr>
+          <tr>
+            <td><strong>硬件与软件耗材</strong></td>
+            <td>电脑或配套设备、合规软件账号、创作材料包</td>
+            <td>单列采购、质保、损坏、退换与折旧条款，账目透明不吃暗亏</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>大家可以看到，<strong>19,800 元、29,800 元、39,800 元/年</strong>这三档价格，不是拍脑袋定出来的，而是用<strong>“整年系统成长 + 配套设备/合理额度 + 认证导师深度交付 + 可视化作品资产”</strong>实打实撑起来的。并且我们在成本上极度务实：绝不空口承诺什么“无限 Token”或“全年不限次 1 对 1”，而是先测算三档真实使用量，设好合理额度、异常告警与增购规则，守住合作机构的每一分毛利。</p>
+
+      <h3 class="sec-h3" id="sec-2-4">
+        <span class="h3-num">2.4</span>
+        <span>四阶段成长路径与可视化档案：锁住续费与口碑的秘密</span>
+      </h3>
+
+      <div class="fact-card">
+        <div class="fact-card-header">2.4.1 📌 国际评价标尺锚点（MIT Maker Portfolio 参照）</div>
+        <p style="margin:0;">顶尖理工教育（如 MIT 创客作品集）早已明确拒收“照教程复刻”的玩具，核心审视的是 <strong>What（做了什么）、How（怎么造的）、Why（为什么做）</strong>、个人真实贡献以及报错迭代过程记录。这正是灵感编译坚持沉淀“过程档案”而非发一张空壳证书的底层原因。（<em>注：仅作能力评估客观参照，绝不对家长做升学或录取承诺。</em>）</p>
+      </div>
+
+      <h4 class="sec-h4">2.4.2 【演讲逐字稿】</h4>
+
+      <p>孩子在机构学满一年，到底能带走什么？我们把课程设计为四阶段闭环：<strong>第一阶段 AI 认知与安全边界</strong>（重点纠偏幻觉核验与隐私规则）→ <strong>第二阶段 AI 工具与人机协作</strong>（问题定义与多轮拆解）→ <strong>第三阶段 PBL 真实项目创造</strong>（从需求规格到原型测试与报错排查）→ <strong>第四阶段 成果公开路演与表达</strong>。</p>
+
+      <p>每一个阶段结束，平台都会为学员沉淀下<strong>入学评估、项目过程档案、报错迭代日志、导师点评与路演展示记录</strong>。家长交了近两万到近四万的学费，带走的不只是一张纸质证书，而是一份<strong>孩子亲手创造、看得见思考轨迹的长期成长档案</strong>——这就彻底解决了传统素质机构“家长看不见进步、第二年续费全靠磨嘴皮”的老大难问题。</p>
+
+      <div class="highlight-quote">
+        <div class="highlight-quote-label">🔥 金句 Highlight · 产品与复购心法</div>
+        <p class="highlight-quote-text">卖工具只能赚一季度的快钱，卖“看得见的成长档案与 AI Native 创造力”，才能沉淀一家机构五年的口碑与复购。</p>
+      </div>
+
+      <!-- CHAPTER 3 -->
+      <h2 class="sec-h2" id="sec-3">第三章｜双轮协同与五大赋能：总部扛最重的后端，机构跑最轻的前端</h2>
+
+      <h3 class="sec-h3" id="sec-3-1">
+        <span class="h3-num">3.1</span>
+        <span>「总部教育赋能平台 + 合作机构协同交付」三栏权责分工</span>
+      </h3>
+
+      <h4 class="sec-h4">3.1.1 【演讲逐字稿】</h4>
+
+      <p>讲到这里，很多校长心里一定会冒出两个最现实的问题：<strong>第一，“全球已经有那么多免费的青少年可视化作品社区、浏览器端低代码应用工具、无代码模型训练体验工具和课堂安全数字创作平台，我自己找老师拼一套免费工具来教不行吗？”第二，“AI 技术跑得这么快，我们校区没有专职教研员，接得住吗？”</strong></p>
+
+      <p>其实答案正好把两件事合二为一：全球免费创作工具的普及，恰恰证明了“让孩子自己训练模型、做出交互应用并被世界看见”在技术上完全成立；但<strong>单点免费工具既不是系统化的分龄课程，更不是机构可盈利的交付 SOP</strong>——而且国内主流大模型厂商目前也并无独立面向校外机构的青少年作品集 SOP 课包。自己东拼西凑工具教，既守不住 2025 学段安全边界，也撑不起近两万的年课客单。</p>
+
+      <p>这正是<strong>灵感编译</strong>商业模式存在的根本原因——<strong>我们坚决反对让单家本地机构去自建百万级教研和技术底座。</strong>我们采用的是<strong>「总部教育赋能平台 + 合作机构协同交付」</strong>的双轮分工模式，把最重、变化最快的后端全部留在总部，把最轻量、最贴近当地家庭的主场交给机构：<span class="cue">[放慢语速，逐栏指向 PPT 权责表]</span></p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 34%;">灵感编译总部赋能平台（扛重后端）</th>
+            <th style="width: 34%;">本地合作机构（跑轻前端）</th>
+            <th style="width: 32%;">双方共同责任（守底线）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>核心课程体系研发、教学平台建设、师资选拔与培训认证标准、品牌规范、全流程教学质量督导、课程内容滚动更新</td>
+            <td>本地市场招生转化、合规实体教学场地与排课、高频家校服务沟通、按约定标准执行线下现场教学与收费协同</td>
+            <td>学生人身与内容安全、突发投诉闭环处置、未成年人信息保护、退款透明结算与定期质量复盘</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sec-h3" id="sec-3-2">
+        <span class="h3-num">3.2</span>
+        <span>总部五大赋能中心服务包（拎包可落地）</span>
+      </h3>
+
+      <h4 class="sec-h4">3.2.1 【演讲逐字稿】</h4>
+
+      <p>为了让合作机构不是“买回去一套冷冰冰的课件自己摸索”，总部直接向合作方开放<strong>五大赋能中心服务包</strong>：</p>
+
+      <ol>
+        <li><strong>产品赋能包：</strong>直接交付完整的课程地图、项目库、逐课教案、课件、学生作品评价量表，以及随前沿 AI 演进的持续版本更新；</li>
+        <li><strong>师资赋能包：</strong>包办讲师选拔标准、岗前培训、试讲考核、带班认证与持续复训；最关键的是，总部建立<strong>师资储备与应急替补机制</strong>，防止个别老师离职导致机构停课违约；</li>
+        <li><strong>品牌与招生赋能包：</strong>提供合规品牌素材、90 分钟体验活动脚本、整套<strong>家长沟通手册、专业化家长宣讲体系</strong>、真实案例内容与物料模板；</li>
+        <li><strong>运营赋能包：</strong>提供标准开班 SOP、排课/续费/投诉处置流程、月度经营看板与一对一机构运营复盘；</li>
+        <li><strong>技术与资源赋能包：</strong>提供统一教学平台账号、合规 AI 工具白名单配置、Token 分档预算与超额告警机制、设备选型建议及供应链/售后对接接口。</li>
+      </ol>
+
+      <h3 class="sec-h3" id="sec-3-3">
+        <span class="h3-num">3.3</span>
+        <span>机构成本结构透明对照表（签约前把每笔账算在明处）</span>
+      </h3>
+
+      <h4 class="sec-h4">3.3.1 【演讲逐字稿】</h4>
+
+      <p>正规机构合作，最怕签约前一片大好，开班后才发现隐性成本全是自己掏。下面这张<strong>六维成本共担对照表</strong>，我们在沟通第一天就跟大家完全透明：</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">成本类别</th>
+            <th style="width: 28%;">总部平台承担 / 支持</th>
+            <th style="width: 27%;">合作机构承担</th>
+            <th style="width: 27%;">共同核算原则</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>课程研发与内容</strong></td>
+            <td>核心课程研发、版本更新、教研专家支持</td>
+            <td>本地教学适配反馈</td>
+            <td>明确区分研发投入与按学员持续服务成本</td>
+          </tr>
+          <tr>
+            <td><strong>师资与督导</strong></td>
+            <td>标准制定、培训认证、教研督导、师资储备</td>
+            <td>本地教师薪酬、排班与教室场地</td>
+            <td>列明课时、培训次数、替补与差旅口径</td>
+          </tr>
+          <tr>
+            <td><strong>系统与 Token</strong></td>
+            <td>学习平台开发维护、国内合规模型接口与额度方案</td>
+            <td>终端硬件环境、网络及现场支持</td>
+            <td>按实际用量设三档额度与告警，不用平均值掩盖超用</td>
+          </tr>
+          <tr>
+            <td><strong>品牌运营</strong></td>
+            <td>品牌资产、物料模板、宣讲与活动方法论</td>
+            <td>本地投放、招生团队、线下活动执行</td>
+            <td>物料经审核使用，权属与授权期限清晰</td>
+          </tr>
+          <tr>
+            <td><strong>招生与服务</strong></td>
+            <td>总部内容/活动赋能支持（视试点方案约定）</td>
+            <td>地推咨询、转化签约、班主任与家长服务</td>
+            <td>按渠道追踪线索、转化与真实获客成本</td>
+          </tr>
+          <tr>
+            <td><strong>设备与售后</strong></td>
+            <td>统一选型与供应链资源对接</td>
+            <td>本地采购/保管与日常维修沟通</td>
+            <td>明确设备产权、折旧、质保与退换责任</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- CHAPTER 4 -->
+      <h2 class="sec-h2" id="sec-4">第四章｜交付护城河与招生转化闭环：破解“师资难招”与“招生转化”</h2>
+
+      <h3 class="sec-h3" id="sec-4-1">
+        <span class="h3-num">4.1</span>
+        <span>六大标准交付环节、分层师资库与五位一体督导</span>
+      </h3>
+
+      <h4 class="sec-h4">4.1.1 【演讲逐字稿】</h4>
+
+      <p>机构老板最珍视的是什么？不是一次性的快钱，而是自己在当地经营五年、十年攒下来的<strong>家长口碑和老招牌</strong>。如果一门新课交付参差不齐，砸的是机构自己的牌子。</p>
+
+      <p>所以灵感编译在教学交付上做了极度克制且工程化的标准锁定。首先，在<strong>师资端</strong>，我们不指望每家机构都自己去高薪挖“天才名师”，而是搭建了<strong>“资深教研人员 + 经严选培训的大学生 OPC 实战导师”</strong>分层师资库，通过<strong>「选拔 → 岗前培训 → 试讲考核 → 带班认证 → 持续复训 → 教学督导」</strong>六道闭环，把师资变成可复制、有应急替补的标准能力。</p>
+
+      <p>其次，每一位学员的交付都必须经过<strong>六大标准动作</strong>，且每一步都有可核验的质量证据：</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">交付环节</th>
+            <th style="width: 48%;">标准教学动作</th>
+            <th style="width: 34%;">可核验质量证据</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 入学诊断</strong></td><td>年龄认知评估、基础摸底、兴趣与监护人目标确认</td><td>标准化测评记录 + 家长确认单</td></tr>
+          <tr><td><strong>2. 课程学习</strong></td><td>AI 基础原理、信息核验、安全伦理、人机协作递进训练</td><td>平台课程版本、签到与任务完成记录</td></tr>
+          <tr><td><strong>3. 项目创作</strong></td><td>围绕真实痛点完成想法、方案、原型、测试与报错迭代</td><td>项目过程档案、代码 / 设计 / 演示日志</td></tr>
+          <tr><td><strong>4. 导师反馈</strong></td><td>按规定频次点评，区分共性答疑与个性指导，卡点升级干预</td><td>反馈时间戳 + 总部抽检记录</td></tr>
+          <tr><td><strong>5. 阶段展示</strong></td><td>公开作品复盘、结构化表达训练、家校沟通（严禁代做作品）</td><td>完整作品、过程留痕与监护人展示授权</td></tr>
+          <tr><td><strong>6. 机构督导</strong></td><td>开班前检查、课堂抽查、月度复盘与问题整改闭环</td><td>督导评分表 + 整改完成率（不达标暂缓扩班）</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sec-h3" id="sec-4-2">
+        <span class="h3-num">4.2</span>
+        <span>五步招生漏斗与总部现成招宣武器库</span>
+      </h3>
+
+      <h4 class="sec-h4">4.2.1 【演讲逐字稿】</h4>
+
+      <p>光有交付还不够，怎么帮大家把首批高意向家长转化进来？我们把招生成交拆解成了一套可落地的<strong>五步转化漏斗</strong>：</p>
+
+      <ul>
+        <li><strong>第一步 触达：</strong>用总部打磨好的<strong>高共鸣家长品牌宣讲会</strong>（包含全套政策原文、职场断梯数据与全球创客案例逐字稿）、AI 作品体验营，配合机构现有老生社群与合规社区活动精准触达；</li>
+        <li><strong>第二步 体验：</strong>现场 90 分钟让孩子亲手做出第一个可见的小作品，家长在旁边直接看到创作过程与导师引导，<strong>用“眼见为实”替代硬销</strong>；</li>
+        <li><strong>第三步 转化：</strong>透明展示全年学习路线、师资认证标准、交付日历与退费/设备条款，打消家长的最后一丝戒心；</li>
+        <li><strong>第四步 交付裂变：</strong>阶段性作品展与个人成长档案天然适合家长朋友圈分享（在取得监护人单独授权与去标识化合规前提下），让每个优秀学员成为校区的活名片；</li>
+        <li><strong>第五步 升阶续费：</strong>基于真实学习目标与档案进度推荐进阶模块或假期专项，靠效果留存而不是靠逼单。</li>
+      </ul>
+
+      <h3 class="sec-h3" id="sec-4-3">
+        <span class="h3-num">4.3</span>
+        <span>学生年度 AI 创作竞赛与成长激励（规划机制）</span>
+      </h3>
+
+      <h4 class="sec-h4">4.3.1 【演讲逐字稿】</h4>
+
+      <p>除此之外，为了给合作机构打造一个年度级的话题抓手和学员续费锚点，我们在整体体系中专门规划了<strong>学生年度 AI 创作竞赛与成长激励机制</strong>。</p>
+
+      <p>按照规划，我们拟每年组织一次面向在读学员的主题实践竞赛，从<strong>创意构思、问题理解深度、AI 使用与事实验证、作品完成度、原创性、现场表达展示</strong>六个维度综合评审，<strong>其中最高档奖励规划为人民币 10 万元</strong>。（具体的赛道设置、报名资格、获奖名额、评审细则、奖金发放及税务处理，均以每届正式对外公布的竞赛规则为准；且绝不将其包装为对升学或获奖的保证。）对机构来说，这不仅能极大地激发在读学员的粘性与荣誉感，更是区域内极稀缺的品牌声量事件。</p>
+
+      <!-- CHAPTER 5 -->
+      <h2 class="sec-h2" id="sec-5">第五章｜算账与四重收益机制：把账算清，让合作机构赚长钱、赚大钱</h2>
+
+      <div class="stage-box">
+        🎯 <strong>【舞台节奏提示】</strong>本章是全场机构老板注意力最高、拿手机拍照最多的核心章节。务必放慢语速、字字清晰；讲到“75% 归机构”和“返点”时给出干脆利落的商业诚意，讲到“结算口径”“区域授权”和“5% 股权规划”时立刻把语气收稳，主动把合规边界和扣除项讲在前面——越坦诚边界，大机构老板越敢签。
+      </div>
+
+      <h3 class="sec-h3" id="sec-5-1">
+        <span class="h3-num">5.1</span>
+        <span>第一重基本盘：课程收入 75% 归机构 / 25% 归平台，账目全透明</span>
+      </h3>
+
+      <h4 class="sec-h4">5.1.1 【演讲逐字稿】</h4>
+
+      <p>现在到了各位最关心的环节——<strong>合作到底怎么分钱？</strong></p>
+
+      <p>灵感编译在利益分配上没有任何花架子，今天直接把核心规则摊在桌上：<br />
+      <strong>课程收入的基础分成：合作机构取得 75%，教育平台取得 25%。</strong></p>
+
+      <p>为什么我们愿意把四分之三的课程分成留给机构？因为我们自己懂一线运营——本地招生团队、实体房租、班主任和家校服务是机构最扎实的重资产投入，只有让一线合作伙伴赚到厚实的毛利，这个生态才能健康滚雪球。</p>
+
+      <p>同时，作为一家讲规矩的赋能平台，我们必须把<strong>分账基数和单位经济模型（UE）</strong>在签约前说透，绝不拿“净利润”偷换概念：</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">分账 / 核算项目</th>
+            <th>计算口径与透明原则</th>
+            <th style="width: 30%;">签约前必须写入合同的边界</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>课程基础分成</strong></td>
+            <td><strong>合作机构 75% ｜ 教育平台 25%</strong></td>
+            <td>明确属于课程收入基础分成，不等同于机构净利润</td>
+          </tr>
+          <tr>
+            <td><strong>实收与扣除项基数</strong></td>
+            <td>实际到账金额扣除依法处理的税费及约定直接项后计提</td>
+            <td>设备/电脑、税费、渠道费、Token 等扣除顺序与基数全合同统一</td>
+          </tr>
+          <tr>
+            <td><strong>可分配收入与退款</strong></td>
+            <td>按合同约定逐笔留痕分配；<strong>发生退费时按同一基数冲回</strong></td>
+            <td>写清收款主体、发票、优惠审批权限、坏账与跨期结算规则</td>
+          </tr>
+          <tr>
+            <td><strong>单学员贡献毛利公式</strong></td>
+            <td colspan="2"><strong>单学员贡献毛利 = 学员实收 − 设备及履约直接成本 − 平台/模型使用成本 − 导师及服务成本 − 渠道获客成本 − 机构返点 − 退款损失</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>记住一条核心财务纪律：<strong>平台 25% 基础分成、机构年度返点、以及区域二级授权分配，三项账目独立核算，绝不混作一笔账糊弄大家。</strong></p>
+
+      <h3 class="sec-h3" id="sec-5-2">
+        <span class="h3-num">5.2</span>
+        <span>第二重规模奖：年度有效授课学员 3% / 5% / 7% 阶梯返点</span>
+      </h3>
+
+      <h4 class="sec-h4">5.2.1 【演讲逐字稿】</h4>
+
+      <p>在 <strong>75% 基础分成</strong>之外，如果您能在一个年度内把教学做扎实、把生源规模做起来，总部还有第二重额外奖励——<strong>年度招生阶梯返点</strong>：</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 32%;">年度有效授课学员人数</th>
+            <th style="width: 24%;">额外返点比例</th>
+            <th>执行与口径说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>301 — 600 人</strong></td><td><strong>3 个点（3%）</strong></td><td rowspan="3" style="vertical-align: middle;">• 有效学员须为已完成缴费、实际开课且未发生全额退费的学员<br>• <strong>返点为额外激励，不改变机构 75% 基础分成比例</strong><br>• 计算基数、分段/全量算法与结算周期以正式合同为准</td></tr>
+          <tr><td><strong>601 — 999 人</strong></td><td><strong>5 个点（5%）</strong></td></tr>
+          <tr><td><strong>1,000 人及以上</strong></td><td><strong>7 个点（7%）</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sec-h3" id="sec-5-3">
+        <span class="h3-num">5.3</span>
+        <span>第三重区域布局：城市分级授权与区域深耕</span>
+        <span class="module-tag">🎯 选配模块｜面向区域核心伙伴（单店交流可略讲）</span>
+      </h3>
+
+      <h4 class="sec-h4">5.3.1 【演讲逐字稿】</h4>
+
+      <p>如果您所在的机构不只是想做单店扩科，而是具备城市级多校区资源、或者想抢占整座城市的 AI 素养教育先机，我们设计了<strong>城市分级的一级授权机制</strong>：<span class="cue">[语气转向战略合作对话感]</span></p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">授权层级</th>
+            <th style="width: 30%;">费用区间参考</th>
+            <th style="width: 28%;">平台与区域分配机制</th>
+            <th style="width: 24%;">治理与边界</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>一级城市授权</strong></td>
+            <td><strong>20 万 — 50 万元 / 城市</strong><br><span style="font-size:12.5px; color:#64748b;">（依城市能级与授权范围确定）</span></td>
+            <td>收款主体与平台对应比例按公司正式城市定价与合同附件执行</td>
+            <td>城市边界、区域保护范围与是否独家以正式合同为准；未经书面授权不得转授权</td>
+          </tr>
+          <tr>
+            <td><strong>区域内二级合作</strong></td>
+            <td><strong>5 万 — 30 万元 / 家</strong><br><span style="font-size:12.5px; color:#64748b;">（由一级伙伴在授权区域内发展）</span></td>
+            <td><strong>教育平台取得二级授权费的 40%，剩余 60% 按合同归属</strong></td>
+            <td>发展二级机构须经总部严格审核、资质备案并签署统一标准合同，守住交付质量</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sec-h3" id="sec-5-4">
+        <span class="h3-num">5.4</span>
+        <span>第四重早期共创绑定：首期 5% 机构股权激励池</span>
+        <span class="module-tag">🎯 规划机制｜仅面向合作前两年达标的核心伙伴</span>
+      </h3>
+
+      <h4 class="sec-h4">5.4.1 【演讲逐字稿】</h4>
+
+      <p>最后，我想分享一个真正体现<strong>灵感编译</strong>诚意的长期规划——我们不仅希望和大家做一两年的课程生意，更希望让首批真正跑通交付、陪我们一起把市场做出来的核心伙伴，共享平台未来放大的长期红利。</p>
+
+      <p>按照公司顶层规划，教育平台拟设立<strong>首期 5% 的机构股权激励池</strong>，当前按公司内部规划测算，<strong>该首期激励池参考价值约为人民币 5,000 万元</strong>。合作机构只要在<strong>合作前两年</strong>达到公司设定的年度销售额与有效交付目标，就有资格参与该激励池的分配。</p>
+
+      <p><span class="cue">[收稳语气，主动划清法务边界，展现极高专业度]</span>在这里，我必须用最严谨的态度向各位交待清楚三件事：第一，<strong>前两年考核看的是真实回款、扣除退费冲回以及有效学员履约数据，绝不看虚签数量</strong>；第二，<strong>“5,000 万元”属于规划激励池的估值测算参考口径，绝不代表现金奖励或签约即已授予的股权</strong>；第三，具体的目标金额、授予比例、归属解锁周期与退出回购机制，必须以公司股东会决议及双方正式签署的法律协议为准。</p>
+
+      <div class="highlight-quote">
+        <div class="highlight-quote-label">🔥 金句 Highlight · B 端合作格局定调</div>
+        <p class="highlight-quote-text">普通品牌把机构当成“交一笔授权费的下游客户”，而灵感编译要把首批跑通交付的机构，变成共享平台成长红利的早期合伙人。</p>
+      </div>
+
+      <!-- CHAPTER 6 -->
+      <h2 class="sec-h2" id="sec-6">第六章｜风控、合规与长期主义底线：我们为什么绝不赚“快招加盟”的钱？</h2>
+
+      <h3 class="sec-h3" id="sec-6-1">
+        <span class="h3-num">6.1</span>
+        <span>未成年人保护与教学安全四重防线</span>
+      </h3>
+
+      <h4 class="sec-h4">6.1.1 【演讲逐字稿】</h4>
+
+      <p>越是爱惜羽毛、经营稳健的大机构，在签新项目前越会看两件事：<strong>第一是教学安不安全，第二是合作方是不是长期主义。</strong></p>
+
+      <p>在未成年人 AI 使用安全上，灵感编译帮合作机构提前筑起了四道护城河：</p>
+
+      <div class="safety-card">
+        <ol style="margin:0; padding-left: 20px;">
+          <li><strong>严格对齐 2025 学段边界：</strong>遵循教育部《中小学生成式人工智能使用指南（2025年版）》规定——小学阶段禁止学生独自使用开放式内容生成，由教师规范引导；初中探索逻辑分析；高中结合技术原理探究。</li>
+          <li><strong>AI 工具白名单机制：</strong>按任务场景设白名单与操作指引，辅导学生核验事实幻觉、尊重知识产权，绝不把生成结果直接当答案。</li>
+          <li><strong>隐私与数据最小化：</strong>严禁向 AI 输入学生真实姓名、住址、联系方式等敏感信息；作品和学习数据严格执行最小化收集、分级权限、保存期限管理与监护人书面授权。</li>
+          <li><strong>导师全程人工把关：</strong>AI 永远不替代教师，课堂规则、内容审核与异常人工干预全程在线。</li>
+        </ol>
+      </div>
+
+      <h3 class="sec-h3" id="sec-6-2">
+        <span class="h3-num">6.2</span>
+        <span>经营合作四条铁律与“不快招”扩张闸门</span>
+      </h3>
+
+      <h4 class="sec-h4">6.2.1 【演讲逐字稿】</h4>
+
+      <p>在商业合作与公司治理上，灵感编译同样立下四条谁都不能碰的铁律：</p>
+
+      <ul>
+        <li><strong>第一，绝不画“无限 Token / 保本回本”的大饼：</strong>真实记录每名学员的 Token 用量、导师工时与获客成本，所有试点数据用真实台账说话；</li>
+        <li><strong>第二，绝不踩“虚假背书与升学承诺”的红线：</strong>高校、科研机构与企业合作必须先签正式授权协议再对外宣传；宣传口径绝不承诺名校录取、竞赛保奖或商业收益；</li>
+        <li><strong>第三，先求当地法律合规再开班：</strong>校区办学许可、经营范围、线上内容及预收款管理，均须经项目所在地专业顾问逐项核验后再运营；</li>
+        <li><strong>第四，严守扩张闸门，绝不做“快招割韭菜”：</strong>我们明确写进商业计划书的准则就是——<strong>先验证单城、小规模、一个完整交付周期；只有单店交付质量、续费意向和真实毛利全部跑通达标后，才按季度复制扩区，绝不以签约门店数代替经营质量！</strong></li>
+      </ul>
+
+      <!-- ENDING -->
+      <h2 class="sec-h2" id="sec-ending">结尾｜首发城市种子机构招募与三步试点启动路径</h2>
+
+      <div class="stage-box">
+        🎯 <strong>【舞台节奏提示】</strong>收尾阶段从算账切回情怀与同盟感：先用三段式信念声明稳住场气，再给出克制、低门槛的 3 步试点路径，最后黑底大字定格核心 Slogan，干脆鞠躬退场/开启会后 1v1 洽谈。
+      </div>
+
+      <h4 class="sec-h4">7.1 【演讲逐字稿】</h4>
+
+      <p>各位校长、各位合作伙伴，今天我讲了 25 分钟，其实只传递了三句我们死守的信念：</p>
+
+      <ul>
+        <li><strong>我们相信</strong>，AI 时代的教育，一定会从“背诵标准答案”彻底转向“发现真问题、做出真作品”；</li>
+        <li><strong>我们相信</strong>，单靠机构自己养教研团队成本太高，只有“总部扛住技术迭代和标准交付，本地机构发挥信任与运营优势”，才能一起赢下未来五到十年的黄金赛道；</li>
+        <li><strong>我们更相信</strong>，第一批敢于率先跑通这个模型的种子机构，一定会在各自的城市里，拿到最先一波认知红利、高客单毛利和长期品牌势能！</li>
+      </ul>
+
+      <p>今天在座各位，我不需要大家现在就做任何盲目决定。对于首批我们重点接洽的<strong>首发城市种子机构</strong>，我们推荐一条极其稳健、低门槛的<strong>三步试点启动路径</strong>：</p>
+
+      <ol>
+        <li><strong>第一步（算清本地模型）：</strong>会后 1v1 对接，结合你们校区的生源结构与场地成本，一起核算出当地的客单档位、单学员毛利模型与合作分工清单；</li>
+        <li><strong>第二步（最小师资与物料就位）：</strong>总部在 4 周左右窗口期内，协助完成首批 1–2 名种子导师的培训认证，并把全套家长宣讲稿、90 分钟体验课包和物料模板交到你们手上；</li>
+        <li><strong>第三步（联合跑通首场样板体验）：</strong>总部教研与宣讲支持直接配合你们落地第一场家长宣讲与体验营，用真实的到场率、转化率、孩子作品产出与实收台账来验证一切——<strong>数据跑通了，我们再谈全面复制与区域深耕。</strong></li>
+      </ol>
+
+      <div class="highlight-quote">
+        <div class="highlight-quote-label">🔥 终极金句 Highlight · 建议黑底白字大屏定格</div>
+        <p class="highlight-quote-text">从学习者到创造者，让每个孩子都能被世界看到。</p>
+      </div>
+
+      <p>让我们一起把“以 AI 素养教育，培养 AI Native 人才”的事业扎扎实实落地到每一间教室里。今天下午我会在现场留出专门的 1v1 洽谈时间，如果您希望看看完整的课程包样品、师资手册，或者拿贵校区的真实数据来一起跑一遍试点测算表，欢迎会后直接与我对接。</p>
+
+      <p>感谢各位同仁今天的聆听！期待与各位并肩开启下一代教育的新周期，谢谢大家！<span class="cue">[微笑鞠躬，等待掌声]</span></p>
+
+      <!-- APPENDICES (PREP-ONLY) -->
+      <section class="prep-only">
+        <hr class="divider" />
+
+        <h2 class="sec-h2" id="sec-qa">附 1｜机构老板高频尖锐问题 PR 应答手册（7 问 7 答）</h2>
+
+        <div class="qa-card">
+          <div class="qa-q">Q1：「我们现在完全没有懂 AI 或会写代码的老师，到底能不能落地？」</div>
+          <div><strong>PR 应答：</strong>「正因为复合型 AI 师资极度稀缺，单靠机构自己招聘几乎跑不通。灵感编译通过『资深教研 + 严选大学生 OPC 导师』分层库，把师资培养做成『选拔 → 岗前培训 → 试讲考核 → 带班认证 → 复训 → 督导』六道标准化闭环，外加总部师资储备与应急替补机制，大幅降低对单个名师的依赖，确保按标准稳稳交付。」</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q2：「大模型和 AI 工具半年变一次，我今天引入你们的课，明年会不会过时？」</div>
+          <div><strong>PR 应答：</strong>「如果买一套静态录播课，半年必过时；但与灵感编译合作，您买的是一个<strong>持续滚动更新的教研赋能平台</strong>。第一，我们的课程内核瞄准 AI 认知、人机协作、项目拆解与公开表达，底层能力不过时；第二，总部教研与技术团队持续迭代案例库与工具白名单，把更新压力留在总部，您校区每学期讲的都是最新最合规的内容。」</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q3：「19,800 到 39,800 元/年客单价这么高，我们二三线城市/现有老生盘能卖得动吗？」</div>
+          <div><strong>PR 应答：</strong>「高客单绝不靠销售硬推，而是靠『价值锚定 + 体验钩子』。第一，基准年课包含了完整四阶段项目、配套学习设备与合理 Token 配置、过程档案及公开路演；第二，前端先通过低门槛测评、90 分钟作品体验课和品牌家长宣讲会跑转化，让孩子当场做出原型。具体首推哪一档（19,800 或进阶档），我们会结合当地竞品公开价与家庭消费力在试点期共同测试校准。」</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q4：「75% 分成听起来很高，但设备、Token 和退费到底怎么算，会不会后期扯皮？」</div>
+          <div><strong>PR 应答：</strong>「我们把最容易扯皮的事全部提前写进合同：75%/25% 是课程收入基础分成，不是模糊净利润；设备采购/质保/折旧与服务收入分开核算；Token 设三档合理用量与超额告警，不拿平均值掩盖超用；发生退费时按同一分账基数冲回，且平台 25% 分成、3/5/7% 年度返点与二级授权费三账独立，每月对账留痕。」</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q5：「让中小学生用生成式 AI，加上 10 万竞赛，会不会触碰政策监管红线？」</div>
+          <div><strong>PR 应答：</strong>「合规恰恰是我们最大的壁垒。课程严格遵循教育部 2025 双指南学段规范（小学严禁独自开放生成、重引导体验，初高中分级进阶），严禁输入隐私信息且落实监护人授权。至于年度最高 10 万元竞赛，在官方细则正式发布前均明确标注为规划激励机制，且绝不承诺获奖或升学，彻底保护合作机构的品牌声誉。」</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q6：「前两年 5% 股权激励、参考价值 5,000 万，是不是在给机构画大饼？」</div>
+          <div><strong>PR 应答：</strong>「画大饼的做法是口头承诺『签约就送干股』；而我们恰恰相反——我们主动声明：5,000 万元只是按当前平台规划做的测算参考口径，不是现金也不是已授予股权，且必须以合作前两年真实回款、扣除退费冲回及有效履约达标为前提，最终以股东会决议和正式法律文件为准。我们把前置条件摊在阳光下，正是为了保障真正能打的早期伙伴拿到长期权益。」</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-q">Q7：「网上有那么多免费 AI 创作工具和无代码模型体验平台，我自己找老师拼一套免费工具来教不行吗？」</div>
+          <div><strong>PR 应答：</strong>「免费单点工具（例如公开的青少年可视化作品社区、浏览器端低代码应用工具、无代码模型训练体验工具或课堂安全数字创作平台）确实证明了『孩子能造作品』，但<strong>单点工具 ≠ 系统课程体系 ≠ 机构交付 SOP</strong>。家长不会为『点几个免费网页按钮』付 19,800 元；家长买单的是背后的 2025 分龄安全护栏、项目评价量表、师资培训与应急替补、过程成长档案以及可落地的招宣转化闭环——把零散工具封装成机构能稳稳赚钱的标准化系统，才是灵感编译的不可替代性。」</div>
+        </div>
+
+        <h2 class="sec-h2" id="sec-checklist">附 2｜正式面向机构宣讲前的内容与法务核验清单（12 项）</h2>
+        <div class="notice-box">
+          以下事项在正式面向机构招商/路演前须逐项确认闭环，<strong>避免将讨论中或规划中的机制表述为已生效的刚性承诺</strong>：
+        </div>
+        <ol>
+          <li><strong>公司主体与资质边界：</strong>确认签约公司主体、所在地教育培训许可、经营范围、线上内容备案及预收款监管要求，经本地专业顾问逐项审查。</li>
+          <li><strong>城市档位与区域授权协议：</strong>正式公布一级授权费（20–50 万）及二级授权费（5–30 万）前，须明确各城市能级划分表、保护边界、是否独家、平台与一级伙伴对二级费用的收款主体、税费及结算周期。</li>
+          <li><strong>分账基数与结算条款：</strong>在标准合作合同中统一定义“实收”“可分配收入”基数，写明设备/电脑、税费、渠道费、Token 成本的扣除顺序及退费同基数冲回机制。</li>
+          <li><strong>三档年课交付清单：</strong>明确 19,800 / 29,800 / 39,800 元/年各档对应的总课时、班级人数、配套设备产权/折旧/售后条款、三档 Token 合理额度与增购规则。</li>
+          <li><strong>3/5/7% 返点口径：</strong>明确年度统计周期、有效学员核验标准、重复报名/续费计算规则、返点计算基数及是否分段/全量计提。</li>
+          <li><strong>师资认证与应急替补：</strong>落实讲师选拔、培训、试讲、认证、复训流程与应急替补师资池，确认可公开使用的师资履历与授权。</li>
+          <li><strong>5% 机构股权激励池治理：</strong>由公司股东会/董事会正式确认 5% 激励池总规模、5,000 万元估值测算基准日及含义、年度销售目标口径、归属/解锁周期、退出与回购规则后方可用于正式签约。</li>
+          <li><strong>年度 10 万元学生竞赛规则：</strong>正式启动前须明确赛道、参赛资格、评审办法、获奖名额、奖金发放条件、税务处理及监护人同意流程，发布前保持“规划机制”口径。</li>
+          <li><strong>背书与案例授权：</strong>高校、科研机构、企业等合作仅在签署正式协议并明确宣传用法后使用；学生作品展示须取得监护人单独书面授权并做去标识化处理。</li>
+          <li><strong>试点最小数据台账：</strong>落地首场试点前部署最小数据记录表（报名来源、体验日期、签约实收、设备/Token/导师/营销成本、课时、作品完成、满意度、退费与续费意向），确保采集前依法取得授权。</li>
+          <li><strong>市场口径与窄口径脚注核验：</strong>上屏展示 488 亿元（少儿编程）与 647.1 亿元（STEAM）时必须强制附带统计口径脚注（非校内信息化、非纯 AI 素养独立 TAM）；严禁将 700 亿+ AI+教育、3,442 亿 GenAI+教育或海外学校采购口径混作我方市场盘；正文中严禁直接提及竞品名称或强调境外模型品牌。</li>
+          <li><strong>视觉配图与品牌授权核验：</strong>机构向 PPT 与宣讲物料中，未经书面授权严禁使用任何外部品牌/产品 Logo、界面截图或未经监护人单独授权与去标识化的未成年人作品截图。</li>
+        </ol>
+
+        <h2 class="sec-h2" id="sec-slogans">附 3｜对外传播核心表达与 B 端控场心法</h2>
+
+        <div class="core-lines-grid">
+          <div class="core-line-card">以 AI 素养教育，培养 AI Native 人才</div>
+          <div class="core-line-card">从学习者到创造者，让每个孩子都能被世界看到</div>
+        </div>
+
+        <ol style="margin-top: 20px;">
+          <li><strong>先讲家长为什么买单，再讲机构怎么分钱：</strong>B 端老板首先是懂教育的从业者，其次才是生意人。前面用政策缺口和家长版同源逻辑打动他“这课真能卖动”，后面再摊出 75% 分成与赋能包，转化率最高。</li>
+          <li><strong>讲商业条款要“先热后冷”：</strong>讲到 75% 分成、返点和 5% 股权规划时给足格局与诚意；紧接着立刻用冷静客观的语调主动补上扣除基数、退费冲回和规划口径声明——<strong>主动说清楚边界，比被机构老板追问才解释高级 10 倍</strong>。</li>
+          <li><strong>根据听众灵活剪裁第 5.3 / 5.4 节：</strong>面对中小单店校长，重讲“轻资产切入 + 75% 分成 + 招宣武器”；面对多校区/区域型大老板，重讲“城市级授权 + 二级 60% 收益 + 前两年 5% 早期股权激励池”。</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const modeBtn = document.getElementById("modeToggleBtn");
+      const modeIcon = document.getElementById("modeToggleIcon");
+      const modeText = document.getElementById("modeToggleText");
+
+      modeBtn.addEventListener("click", function () {
+        const isTele = document.body.classList.toggle("teleprompter-mode");
+        modeBtn.classList.toggle("is-teleprompter", isTele);
+        if (isTele) {
+          modeIcon.textContent = "📋";
+          modeText.textContent = "切换为：完整备课模式";
+        } else {
+          modeIcon.textContent = "🎤";
+          modeText.textContent = "切换为：纯净提词模式";
+        }
+      });
+
+      const links = Array.from(document.querySelectorAll(".toc-link"));
+      const targets = links
+        .map((a) => {
+          const id = a.getAttribute("href").slice(1);
+          return { link: a, el: document.getElementById(id) };
+        })
+        .filter((item) => item.el);
+
+      function updateActive() {
+        const y = window.scrollY + 120;
+        let current = targets[0];
+        for (const item of targets) {
+          if (item.el.offsetParent === null) continue;
+          if (item.el.offsetTop <= y) {
+            current = item;
+          }
+        }
+        links.forEach((l) => l.classList.remove("active"));
+        if (current) current.link.classList.add("active");
+      }
+
+      window.addEventListener("scroll", updateActive, { passive: true });
+      updateActive();
+    })();
+  </script>
+</body>
+</html>
