@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SILICONLAB · AI 作品集课程体系总纲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF8F2;
+      --bg-dot: #DCD5C5;
+      --ink: #1A1A1E;
+      --ink-muted: #5A5960;
+      --surface: #FFFFFF;
+      --border-soft: rgba(26, 26, 30, 0.12);
+
+      --cobalt: #2B59FF;
+      --pink: #FF7AD9;
+      --lime: #B8F527;
+      --yellow: #FFE047;
+      --tangerine: #FF6B2C;
+
+      --shadow-paper: 0 10px 26px rgba(26, 26, 30, 0.08), 0 2px 6px rgba(26, 26, 30, 0.05);
+      --shadow-lift: 0 16px 34px rgba(26, 26, 30, 0.12), 0 4px 10px rgba(26, 26, 30, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(var(--bg-dot) 1.35px, transparent 1.35px);
+      background-size: 20px 20px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input {
+      font-family: inherit;
+    }
+
+    /* ===== Header ===== */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 32px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid rgba(26, 26, 30, 0.09);
+    }
+
+    .brand-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(26, 26, 30, 0.12), 0 0 0 1px rgba(26, 26, 30, 0.08);
+      transition: transform 0.18s ease;
+      text-decoration: none;
+    }
+
+    .brand-sticker:hover {
+      transform: rotate(-1.5deg) scale(1.02);
+    }
+
+    .brand-en {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .brand-zh {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding-left: 10px;
+      border-left: 1.5px solid rgba(26, 26, 30, 0.15);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .action-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .action-btn.is-active {
+      background: var(--lime);
+    }
+
+    .action-btn.primary {
+      background: var(--yellow);
+    }
+
+    /* ===== Main Stage ===== */
+    .page-main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 36px 32px 72px;
+    }
+
+    /* ===== Hero / Intro Strip ===== */
+    .intro-section {
+      margin-bottom: 28px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cobalt);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .highlighter-inline {
+      background: linear-gradient(transparent 58%, var(--yellow) 58%);
+      padding: 0 8px;
+    }
+
+    .sec-sub {
+      margin: 12px 0 0;
+      max-width: 780px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .stat-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(26, 26, 30, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 rgba(26, 26, 30, 0.08);
+    }
+
+    .stat-pill strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cobalt);
+    }
+
+    /* ===== Filter & Search Toolbar ===== */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px solid rgba(26, 26, 30, 0.14);
+      border-radius: 16px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .phase-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(26, 26, 30, 0.16);
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .pill-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(26, 26, 30, 0.25);
+    }
+
+    .search-box-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 1 360px;
+      min-width: 240px;
+    }
+
+    .search-input-inner {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 34px 8px 34px;
+      border: 1.5px solid rgba(26, 26, 30, 0.18);
+      border-radius: 999px;
+      background: #FAF8F2;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(26, 26, 30, 0.1);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .match-status {
+      font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* ===== Syllabus Overview Matrix (reused from styles.css) ===== */
+    .syllabus-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .syllabus-phase-col {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(26, 26, 30, 0.14);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .syl-phase-head {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-bottom: 1.5px solid rgba(26, 26, 30, 0.12);
+    }
+
+    .syl-phase-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .syl-phase-code {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      opacity: 0.88;
+      letter-spacing: 0.03em;
+    }
+
+    .syl-phase-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .syl-phase-head strong {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .syl-mod-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .syl-mod-item {
+      width: 100%;
+      text-align: left;
+      background: #FAF8F2;
+      border: 1px solid rgba(26, 26, 30, 0.12);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .syl-mod-item:hover {
+      background: #FFFFFF;
+      border-color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .syl-mod-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .syl-mod-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #FFFFFF;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(26, 26, 30, 0.14);
+      flex-shrink: 0;
+    }
+
+    .syl-mod-icon {
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .syl-mod-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      flex: 1;
+      line-height: 1.35;
+    }
+
+    .syl-mod-arrow {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--tangerine);
+      flex-shrink: 0;
+    }
+
+    .syl-mod-subs {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Expanded inline details inside module card */
+    .syl-mod-expanded-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(26, 26, 30, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .syl-exp-group {
+      background: #FFFFFF;
+      border: 1px solid rgba(26, 26, 30, 0.1);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .syl-exp-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      margin: 0 0 5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .syl-exp-group-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--cobalt);
+      background: rgba(43, 89, 255, 0.1);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .syl-exp-items {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #36363D;
+    }
+
+    mark.hl {
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: #FFFFFF;
+      border: 2px dashed rgba(26, 26, 30, 0.22);
+      border-radius: 16px;
+      padding: 44px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .empty-state-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .empty-state p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* ===== Module Detail Modal (Zine Sheet Aesthetic) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(26, 26, 30, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.16s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .zine-modal-card {
+      position: relative;
+      width: min(720px, 100%);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 8px 8px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .zine-modal-head {
+      padding: 20px 24px 16px;
+      border-bottom: 1.5px solid rgba(26, 26, 30, 0.1);
+      background: #FAF8F2;
+    }
+
+    .zine-modal-toprow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .zine-phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+
+    .modal-close-btn:hover {
+      transform: scale(1.06);
+      background: var(--yellow);
+    }
+
+    .zine-module-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .zine-module-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .zine-modal-body {
+      padding: 18px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zine-group {
+      background: #FAF8F2;
+      border: 1.5px solid rgba(26, 26, 30, 0.12);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .zine-group-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zine-group-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .zine-group-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #36363D;
+    }
+
+    .zine-modal-foot {
+      padding: 14px 24px;
+      border-top: 1.5px solid rgba(26, 26, 30, 0.1);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FAF8F2;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background 0.14s ease, transform 0.14s ease;
+    }
+
+    .modal-nav-btn:hover:not(:disabled) {
+      background: var(--yellow);
+      transform: translateY(-1px);
+    }
+
+    .modal-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .modal-step-indicator {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      border-top: 1.5px dashed rgba(26, 26, 30, 0.14);
+      padding: 24px 32px 36px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1180px) {
+      .syllabus-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .studio-header {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .header-actions {
+        justify-content: flex-start;
+      }
+
+      .page-main {
+        padding: 24px 16px 48px;
+      }
+
+      .syllabus-overview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-toolbar {
+        padding: 12px 14px;
+      }
+
+      .search-box-wrap {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+
+      .zine-modal-head,
+      .zine-modal-body,
+      .zine-modal-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .zine-module-title {
+        font-size: 20px;
+      }
+    }
+
+    /* ===== Print / PDF Export ===== */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+      }
+
+      .studio-header,
+      .filter-toolbar,
+      .modal-backdrop,
+      .syl-mod-arrow,
+      .site-footer {
+        display: none !important;
+      }
+
+      .page-main {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .intro-section {
+        margin-bottom: 14px;
+      }
+
+      .syllabus-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .syllabus-phase-col {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .syl-mod-item {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .syl-mod-expanded-body {
+        display: flex !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="brand-sticker" role="banner">
+      <span class="brand-en">SILICONLAB</span>
+      <span class="brand-zh">AI 作品集课程体系</span>
+    </div>
+
+    <div class="header-actions">
+      <button class="action-btn" id="toggleExpandBtn" type="button" aria-pressed="false">
+        展开全部知识点
+      </button>
+      <button class="action-btn primary" id="printBtn" type="button">
+        打印 / 导出 PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="intro-section">
+      <span class="sec-kicker">CURRICULUM ARCHITECTURE · 全链路 AI 与软件工程课程总纲</span>
+      <h1 class="sec-title">4 大成长阶段 × <span class="highlighter-inline">11 门核心模块</span></h1>
+      <p class="sec-sub">
+        从计算机与协作筑基，到 Agent 编程、多模态创作、全栈工程化与多端真实交付——完整走通从想法到上线产品的现代构建闭环。
+      </p>
+      <div class="stat-pills-row" id="statPillsRow"></div>
+    </section>
+
+    <section class="filter-toolbar" aria-label="阶段筛选与关键词检索">
+      <div class="phase-filter-group" id="phaseFilterGroup"></div>
+      <div class="search-box-wrap">
+        <div class="search-input-inner">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="keywordSearch"
+            class="search-input"
+            placeholder="搜索模块、子专题或知识点（如 MCP / RAG / Figma）"
+            aria-label="搜索课程知识点"
+          />
+          <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="清空搜索">✕</button>
+        </div>
+        <span class="match-status" id="matchStatus"></span>
+      </div>
+    </section>
+
+    <section aria-label="课程体系总纲列表">
+      <div class="syllabus-overview-grid" id="syllabusGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    SILICONLAB · 全链路 AI 与软件工程课程总纲（点击任意模块卡片可查看完整知识点详情，支持键盘 ← / → 切换与 Esc 关闭）
+  </footer>
+
+  <!-- Module Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="zine-modal-card">
+      <div class="zine-modal-head">
+        <div class="zine-modal-toprow">
+          <span class="zine-phase-badge" id="modalPhaseBadge"></span>
+          <button class="modal-close-btn" id="modalCloseBtn" type="button" aria-label="关闭弹窗">✕</button>
+        </div>
+        <h2 class="zine-module-title" id="modalTitle"></h2>
+        <div class="zine-module-meta" id="modalMeta"></div>
+      </div>
+
+      <div class="zine-modal-body" id="modalBody"></div>
+
+      <div class="zine-modal-foot">
+        <button class="modal-nav-btn" id="modalPrevBtn" type="button">← 上一课</button>
+        <span class="modal-step-indicator" id="modalStepIndicator"></span>
+        <button class="modal-nav-btn" id="modalNextBtn" type="button">下一课 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PHASES = [
+      {
+        id: 'phase-1',
+        code: 'PHASE 01',
+        title: '筑基与高效协作',
+        theme: 'cobalt',
+        bgColor: '#2B59FF',
+        textColor: '#FFFFFF',
+        moduleIds: ['01', '02', '03'],
+      },
+      {
+        id: 'phase-2',
+        code: 'PHASE 02',
+        title: 'Agent 编程与多模态创作',
+        theme: 'pink',
+        bgColor: '#FF7AD9',
+        textColor: '#1A1A1E',
+        moduleIds: ['04', '05', '06'],
+      },
+      {
+        id: 'phase-3',
+        code: 'PHASE 03',
+        title: '产品设计、部署与全栈工程',
+        theme: 'lime',
+        bgColor: '#B8F527',
+        textColor: '#1A1A1E',
+        moduleIds: ['07', '08', '09'],
+      },
+      {
+        id: 'phase-4',
+        code: 'PHASE 04',
+        title: '作品集实战与真实交付',
+        theme: 'yellow',
+        bgColor: '#FFE047',
+        textColor: '#1A1A1E',
+        moduleIds: ['10', '11'],
+      },
+    ];
+
+    const MODULES = [
+      {
+        id: '01',
+        shortName: '计算机基础',
+        title: '01 计算机基础',
+        phaseId: 'phase-1',
+        icon: '💻',
+        children: [
+          {
+            title: '概念游乐场',
+            items: [
+              '硬件与操作系统原理（CPU/GPU/内存/文件系统）',
+              '互联网与浏览器通信（HTTP/域名/前后端请求）',
+              '常见数据格式基础（JSON/Markdown/CSV）',
+            ],
+          },
+          {
+            title: '开发环境与终端基础',
+            items: [
+              '项目目录规范与文件路径管理',
+              '命令行基础与包管理器（npm/uv/pip）',
+              '环境变量、API Key 安全与隐私意识',
+            ],
+          },
+          {
+            title: 'AI 底层原理启蒙',
+            items: [
+              'Token、上下文窗口与注意力直观理解',
+              '大模型概率预测与“幻觉”产生机制',
+              '推理模型、快模型与多模态模型能力边界',
+            ],
+          },
+        ],
+      },
+      {
+        id: '02',
+        shortName: '高效输入与协作',
+        title: '02 高效输入与数字协作',
+        phaseId: 'phase-1',
+        icon: '⌨️',
+        children: [
+          {
+            title: '盲打与键盘效率流',
+            items: [
+              '中英文与编程符号盲打（适配起步阶段）',
+              '操作系统与 IDE 高频快捷键工作流',
+              '多窗口分屏与快速文件检索习惯',
+            ],
+          },
+          {
+            title: 'AI 时代多通道表达',
+            items: [
+              '语音转文字（Voice-to-Prompt）高效口述需求',
+              'Markdown 结构化笔记与技术文档写作',
+              '截图批注、录屏复现与高效向 AI 报 Bug',
+            ],
+          },
+        ],
+      },
+      {
+        id: '03',
+        shortName: 'Git / GitHub 协作',
+        title: '03 Git / GitHub 与开源协作',
+        phaseId: 'phase-1',
+        icon: '🐙',
+        children: [
+          {
+            title: '立项与仓库初始化',
+            items: [
+              '项目立项文档、开源协议（MIT）与目录规范',
+              '创建 GitHub 仓库与 .gitignore 配置',
+              '敏感信息防泄漏规范（.env/绝不上传 API Key）',
+            ],
+          },
+          {
+            title: '版本控制与协作流',
+            items: [
+              'Commit 规范、版本快照、Diff 对比与安全恢复',
+              'Branch 分支开发、Merge 合并与冲突处理',
+              'Issue 任务跟踪与 Pull Request 代码评审体验',
+            ],
+          },
+          {
+            title: '开源社区与开发者名片',
+            items: [
+              '打造个人 GitHub Profile 主页与精选置顶仓库',
+              '高质量 README 撰写（徽章/GIF 演示/架构图/运行说明）',
+              '参与轻量开源贡献（提 Issue/修文档/首个 PR）',
+            ],
+          },
+        ],
+      },
+      {
+        id: '04',
+        shortName: 'Agent 与 AI 编程',
+        title: '04 认识 Agent 与 AI 编程生态',
+        phaseId: 'phase-2',
+        icon: '🤖',
+        children: [
+          {
+            title: '主流模型与 Coding Agent 全景',
+            items: [
+              '前沿模型选型（GPT/Claude/Gemini/开源模型）',
+              '现代编程 Agent（Codex/Claude Code/Cursor/Antigravity）',
+              '从对话问答到“规划-写码-运行-验证”自主闭环',
+            ],
+          },
+          {
+            title: 'CLI 与终端型 Agent 工作流',
+            items: [
+              '命令行驱动 AI 编程的核心优势与常用指令',
+              '项目规范文件（AGENTS.md/CLAUDE.md）编写',
+              '沙箱权限、Diff 代码审查与安全回滚',
+            ],
+          },
+          {
+            title: 'MCP 协议与外部工具连接',
+            items: [
+              'MCP（Model Context Protocol）架构与核心价值',
+              '连接外部工具实战（Figma/GitHub/浏览器/数据库）',
+              '封装并调试自己的第一个轻量 MCP 工具',
+            ],
+          },
+          {
+            title: 'Skills、Tools 与多智能体扩展',
+            items: [
+              'Tool Use/Function Calling 与插件演进（替代旧版 Plugin）',
+              '自定义 Agent Skills（可复用指令与工作流封装）',
+              'Subagent 任务分工与 Multi-Agent 协作启蒙',
+            ],
+          },
+        ],
+      },
+      {
+        id: '05',
+        shortName: '提示词与上下文工程',
+        title: '05 提示词与上下文工程',
+        phaseId: 'phase-2',
+        icon: '🧠',
+        children: [
+          {
+            title: 'AI 使用与判断',
+            items: [
+              '判断任务边界：哪些交给 AI、哪些必须人主导',
+              '识别 AI 幻觉、盲从与“看似合理但错误”的回答',
+              'AI 伦理、学术诚信、版权与安全规范',
+            ],
+          },
+          {
+            title: '提示词架构与规格驱动',
+            items: [
+              '角色、背景、约束、Few-shot 与 JSON 结构化输出',
+              '规格驱动开发（Spec-Driven）：先写 PRD/Plan 再编码',
+              '面向产品形态的提示词设计（网页/游戏/Agent/全栈应用）',
+            ],
+          },
+          {
+            title: '查资料与核验答案',
+            items: [
+              'Deep Research 深度检索与多信源交叉比对',
+              '一手技术文档阅读（官方文档/GitHub/论文摘要）',
+              '区分“事实依据”与“模型推测”，建立核验清单',
+            ],
+          },
+          {
+            title: '上下文工程与评测迭代',
+            items: [
+              '上下文工程（Context Engineering）：喂对信息、防污染',
+              '提示词版本管理与单变量对照实验（A/B 测试）',
+              '轻量 Eval 评测集搭建：用标准用例量化输出质量',
+            ],
+          },
+          {
+            title: '把想法变成项目',
+            items: [
+              '从真实生活痛点出发的问题定义与需求收敛',
+              'MVP 最小可行范围拆解与里程碑排期',
+              '人机协作节奏：先问后做与关键人工确认点',
+            ],
+          },
+        ],
+      },
+      {
+        id: '06',
+        shortName: '多模态与 AI 视频',
+        title: '06 多模态创作与实时交互',
+        phaseId: 'phase-2',
+        icon: '🎬',
+        children: [
+          {
+            title: 'AIGC 视觉生图与资产设计',
+            items: [
+              '主体、构图、光影与不同风格设计（插画/像素/扁平/UI）',
+              '一致性控制（角色一致/参考图垫图/局部重绘）',
+              '游戏精灵图、App 图标与界面插画标准化产出',
+            ],
+          },
+          {
+            title: 'AI 音频、音乐与语音交互',
+            items: [
+              'AI 原创配乐与产品/游戏交互音效生成',
+              'TTS 语音合成与多角色配音（故事/游戏 NPC）',
+              '实时语音与视觉多模态交互（Realtime API/摄像头）',
+            ],
+          },
+          {
+            title: 'AI 视频与作品集动态叙事',
+            items: [
+              '分镜脚本、首尾帧控制与 AI 视频生成工作流',
+              '60 秒高光产品 Demo 宣传片制作（录屏+配音+特效）',
+              '交互动效与产品故事短片视觉呈现',
+            ],
+          },
+        ],
+      },
+      {
+        id: '07',
+        shortName: '网站部署与作品集门户',
+        title: '07 网站部署与个人作品集门户',
+        phaseId: 'phase-3',
+        icon: '🌐',
+        children: [
+          {
+            title: '认识网站与域名系统',
+            items: [
+              '静态网站 vs 动态全栈应用架构对比',
+              '域名注册、DNS 解析与 HTTPS 安全证书原理',
+              '移动端适配、基础 SEO 与网页加载性能初检',
+            ],
+          },
+          {
+            title: '现代云端发布与项目 URL',
+            items: [
+              'Git 自动部署（Vercel/Cloudflare Pages/GitHub Pages）',
+              '环境变量配置、预览链接（Preview URL）与自定义域名',
+              '线上日志查看、故障排查与零停机迭代更新',
+            ],
+          },
+          {
+            title: '个人作品集门户与线上展示矩阵',
+            items: [
+              '搭建个人 AI 作品集官网（项目卡片+在线试玩入口）',
+              '开源仓库与在线演示联动（GitHub/项目主页/Demo 预览）',
+              '访问数据分析（Analytics）与持续作品集更新',
+            ],
+          },
+        ],
+      },
+      {
+        id: '08',
+        shortName: 'AI-Native UI/UX',
+        title: '08 产品思维与 AI-Native UI/UX',
+        phaseId: 'phase-3',
+        icon: '🎨',
+        children: [
+          {
+            title: '产品洞察与用户交互',
+            items: [
+              '用户画像、痛点访谈与核心用户旅程图',
+              '信息架构、线框原型与状态设计（加载/空态/报错）',
+              'AI-Native 交互范式（流式输出/对话+画布协同/人工确认）',
+            ],
+          },
+          {
+            title: '现代设计系统与 Figma 协同',
+            items: [
+              '视觉层级、色彩对比度、排版与无障碍设计基础',
+              '用 Figma 搭建组件与风格系统（告别廉价“AI 模板味”）',
+              'Design-to-Code：借助 Figma MCP 精准还原界面',
+            ],
+          },
+          {
+            title: '现代前端与可用性测试',
+            items: [
+              '现代前端实战（HTML/CSS/TS + React/Next.js + Tailwind）',
+              '多端响应式布局（PC/平板/手机）与微动效打磨',
+              '真实用户可用性测试与体验迭代',
+            ],
+          },
+        ],
+      },
+      {
+        id: '09',
+        shortName: 'AI 时代全栈工程化',
+        title: '09 AI 时代全栈工程化',
+        phaseId: 'phase-3',
+        icon: '⚡',
+        children: [
+          {
+            title: '云端基础设施与 Serverless',
+            items: [
+              'Serverless 与边缘函数（Cloudflare Workers/Vercel）',
+              '容器基础与轻量云服务器（Docker）概念认知',
+              '接口限流、配额保护与 API 费用防爆机制',
+            ],
+          },
+          {
+            title: '现代数据库与状态存储',
+            items: [
+              '关系型数据库与 BaaS 实战（Supabase/PostgreSQL/SQLite）',
+              '用户登录鉴权（Auth）与行级权限安全（RLS）',
+              '向量存储与本地持久化（支撑 AI 记忆与知识库）',
+            ],
+          },
+          {
+            title: '现代轻量后端与 AI 集成',
+            items: [
+              'Python(FastAPI) / TypeScript API 开发（替代笨重 Java 后端）',
+              'LLM API 调用、流式响应（Streaming）与结构化输出',
+              'RAG 检索增强生成、Agent 记忆与工作流编排',
+            ],
+          },
+          {
+            title: '软件质量、调试与跨端演进',
+            items: [
+              '浏览器 DevTools 排错、自动化测试与 AI 辅助 Debug',
+              'Web 走向跨端软件（PWA/Tauri/Electron/Capacitor）',
+              '线上错误追踪、性能观测与稳定性验收',
+            ],
+          },
+        ],
+      },
+      {
+        id: '10',
+        shortName: '阶梯式作品集 1.0→3.0',
+        title: '10 阶梯式核心作品集实战（1.0→3.0）',
+        phaseId: 'phase-4',
+        icon: '🏆',
+        children: [
+          {
+            title: '作品集 1.0：交互工具 / 创意网页 MVP',
+            items: [
+              '选题：学习效率工具、趣味互动小游戏或个人主题站',
+              '交付：完整 UI、公开 URL、清晰说明与迭代记录',
+              '验收：独立跑通“想法→提示词→调试→上线”闭环',
+            ],
+          },
+          {
+            title: '作品集 2.0：AI Agent / 多模态全栈应用',
+            items: [
+              '选题：专属知识库 Agent、多模态创作台或全栈数据应用',
+              '交付：真实数据库 + AI API/RAG/MCP + 用户鉴权',
+              '验收：具备系统架构思维、安全意识与真实用户反馈',
+            ],
+          },
+          {
+            title: '作品集 3.0：跨界旗舰代表作',
+            items: [
+              '选题：上架 App / Steam 独立游戏、AI SaaS 工具或高星开源项目',
+              '交付：外部真实用户、完整文档与可验证影响力指标',
+              '验收：达到科创竞赛（黑客松/创新赛）或公开商业级交付水准',
+            ],
+          },
+          {
+            title: '作品集叙事、答辩与申请包装',
+            items: [
+              'Case Study 撰写：痛点→架构→技术难点→踩坑与迭代对比',
+              '透明的“AI 协作声明”与个人原创贡献举证',
+              '90 秒 Pitch 演讲、Demo 视频与公开路演策略',
+            ],
+          },
+        ],
+      },
+      {
+        id: '11',
+        shortName: '多端上架与真实交付',
+        title: '11 多端上架、分发与真实交付',
+        phaseId: 'phase-4',
+        icon: '🚀',
+        children: [
+          {
+            title: 'iOS / macOS 与 App Store 上架',
+            items: [
+              'Xcode / SwiftUI 打包基础与 TestFlight 真机内测',
+              'App Store Connect 审核规范、开发者账号与隐私政策',
+              '商店截图、宣传文案与版本更新管理',
+            ],
+          },
+          {
+            title: 'Steam 与独立游戏发行',
+            items: [
+              '游戏跨平台构建（WebGL/Godot/Unity/Electron）',
+              'Steamworks 后台配置、商店视觉资产与愿望单预热',
+              'Steam Direct 发行流程与 itch.io 免费先行试水',
+            ],
+          },
+          {
+            title: '多元轻量分发渠道',
+            items: [
+              'Chrome 浏览器扩展商店与微信/平台小程序上架',
+              'Product Hunt/小红书/B站/GitHub 社区冷启动推广',
+              '开源交付规范（精编 README/Release 包/贡献指南）',
+            ],
+          },
+          {
+            title: '上线后运营与复盘',
+            items: [
+              '真实用户反馈收集与基础埋点数据洞察',
+              '线上 Bug 响应、热修复与 v1.1/v2.0 持续迭代',
+              '项目终版复盘报告与下一代作品构思',
+            ],
+          },
+        ],
+      },
+    ];
+
+    const state = {
+      activePhase: 'all',
+      query: '',
+      expandedAll: false,
+      modalModuleId: null,
+    };
+
+    const MODULE_BY_ID = new Map(MODULES.map((m) => [m.id, m]));
+    const PHASE_BY_ID = new Map(PHASES.map((p) => [p.id, p]));
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      return safe.replace(regex, '<mark class="hl">$1</mark>');
+    }
+
+    function moduleMatchesQuery(mod, rawQuery) {
+      if (!rawQuery) return true;
+      const q = rawQuery.toLowerCase();
+      if (mod.id.toLowerCase().includes(q)) return true;
+      if (mod.shortName.toLowerCase().includes(q)) return true;
+      if (mod.title.toLowerCase().includes(q)) return true;
+      return mod.children.some(
+        (group) =>
+          group.title.toLowerCase().includes(q) ||
+          group.items.some((item) => item.toLowerCase().includes(q))
+      );
+    }
+
+    function renderStats() {
+      const subTopicCount = MODULES.reduce((acc, m) => acc + m.children.length, 0);
+      const itemCount = MODULES.reduce(
+        (acc, m) => acc + m.children.reduce((s, c) => s + c.items.length, 0),
+        0
+      );
+      const pills = [
+        { num: PHASES.length, label: '大成长阶段' },
+        { num: MODULES.length, label: '门核心模块' },
+        { num: subTopicCount, label: '个子专题' },
+        { num: itemCount, label: '个前沿知识点' },
+      ];
+      document.getElementById('statPillsRow').innerHTML = pills
+        .map(
+          (p) =>
+            `<span class="stat-pill"><strong>${p.num}</strong><span>${p.label}</span></span>`
+        )
+        .join('');
+    }
+
+    function renderPhaseFilters() {
+      const container = document.getElementById('phaseFilterGroup');
+      const buttons = [
+        `<button type="button" class="filter-pill ${state.activePhase === 'all' ? 'active' : ''}" data-phase="all">全部阶段 (${MODULES.length})</button>`,
+        ...PHASES.map(
+          (phase) => `
+            <button type="button" class="filter-pill ${state.activePhase === phase.id ? 'active' : ''}" data-phase="${phase.id}">
+              <span class="pill-swatch" style="background:${phase.bgColor}"></span>
+              <span>${phase.code} · ${phase.title}</span>
+            </button>`
+        ),
+      ];
+      container.innerHTML = buttons.join('');
+
+      container.querySelectorAll('[data-phase]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activePhase = btn.dataset.phase;
+          renderPhaseFilters();
+          renderSyllabusGrid();
+        });
+      });
+    }
+
+    function renderSyllabusGrid() {
+      const grid = document.getElementById('syllabusGrid');
+      const q = state.query.trim();
+      const targetPhases =
+        state.activePhase === 'all'
+          ? PHASES
+          : PHASES.filter((p) => p.id === state.activePhase);
+
+      let matchedModulesTotal = 0;
+      const colHtmlList = [];
+
+      targetPhases.forEach((phase) => {
+        const phaseMods = phase.moduleIds
+          .map((id) => MODULE_BY_ID.get(id))
+          .filter((m) => m && moduleMatchesQuery(m, q));
+
+        if (phaseMods.length === 0) return;
+        matchedModulesTotal += phaseMods.length;
+
+        const modCardsHtml = phaseMods
+          .map((m) => {
+            const subsJoined = m.children
+              .map((c) => highlightText(c.title, q))
+              .join(' · ');
+
+            const expandedHtml = state.expandedAll || q
+              ? `
+                <div class="syl-mod-expanded-body">
+                  ${m.children
+                    .map(
+                      (c, idx) => `
+                        <div class="syl-exp-group">
+                          <div class="syl-exp-group-title">
+                            <span class="syl-exp-group-num">${String(idx + 1).padStart(2, '0')}</span>
+                            <span>${highlightText(c.title, q)}</span>
+                          </div>
+                          <ul class="syl-exp-items">
+                            ${c.items.map((item) => `<li>${highlightText(item, q)}</li>`).join('')}
+                          </ul>
+                        </div>`
+                    )
+                    .join('')}
+                </div>`
+              : '';
+
+            return `
+              <button type="button" class="syl-mod-item" data-mod-id="${m.id}">
+                <div class="syl-mod-top">
+                  <span class="syl-mod-id">${m.id}</span>
+                  <span class="syl-mod-icon" aria-hidden="true">${m.icon}</span>
+                  <span class="syl-mod-title">${highlightText(m.shortName, q)}</span>
+                  <span class="syl-mod-arrow">详情 ↗</span>
+                </div>
+                <div class="syl-mod-subs">${subsJoined}</div>
+                ${expandedHtml}
+              </button>`;
+          })
+          .join('');
+
+        colHtmlList.push(`
+          <div class="syllabus-phase-col">
+            <div class="syl-phase-head" style="background:${phase.bgColor}; color:${phase.textColor}">
+              <div class="syl-phase-head-top">
+                <span class="syl-phase-code">${phase.code}</span>
+                <span class="syl-phase-count">${phaseMods.length} 门课</span>
+              </div>
+              <strong>${phase.title}</strong>
+            </div>
+            <div class="syl-mod-list">
+              ${modCardsHtml}
+            </div>
+          </div>`);
+      });
+
+      const statusEl = document.getElementById('matchStatus');
+      statusEl.textContent =
+        q || state.activePhase !== 'all'
+          ? `匹配 ${matchedModulesTotal} / ${MODULES.length} 门`
+          : `共 ${MODULES.length} 门`;
+
+      if (colHtmlList.length === 0) {
+        grid.style.display = 'block';
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🔎</div>
+            <h3>没有找到匹配的课程模块或知识点</h3>
+            <p>尝试更换关键词，或重置阶段筛选条件查看全部 11 门核心课程。</p>
+            <button type="button" class="action-btn primary" id="resetFilterBtn">重置筛选条件</button>
+          </div>`;
+        document.getElementById('resetFilterBtn')?.addEventListener('click', resetFilters);
+        return;
+      }
+
+      grid.style.display = '';
+      grid.style.gridTemplateColumns =
+        targetPhases.length === 1 && colHtmlList.length === 1
+          ? 'minmax(0, 620px)'
+          : '';
+      grid.innerHTML = colHtmlList.join('');
+
+      grid.querySelectorAll('[data-mod-id]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.dataset.modId));
+      });
+    }
+
+    function resetFilters() {
+      state.activePhase = 'all';
+      state.query = '';
+      const input = document.getElementById('keywordSearch');
+      input.value = '';
+      document.getElementById('searchClearBtn').classList.remove('visible');
+      renderPhaseFilters();
+      renderSyllabusGrid();
+    }
+
+    function openModal(moduleId) {
+      const mod = MODULE_BY_ID.get(moduleId);
+      if (!mod) return;
+      state.modalModuleId = moduleId;
+      const phase = PHASE_BY_ID.get(mod.phaseId);
+      const itemCount = mod.children.reduce((acc, g) => acc + g.items.length, 0);
+      const currentIdx = MODULES.findIndex((m) => m.id === moduleId);
+
+      const badge = document.getElementById('modalPhaseBadge');
+      badge.textContent = `${phase.code} · ${phase.title}`;
+      badge.style.background = phase.bgColor;
+      badge.style.color = phase.textColor;
+
+      document.getElementById('modalTitle').innerHTML =
+        `<span aria-hidden="true">${mod.icon}</span><span>${escapeHtml(mod.title)}</span>`;
+      document.getElementById('modalMeta').textContent =
+        `${mod.children.length} 个核心专题 · ${itemCount} 项前沿知识点`;
+
+      const q = state.query.trim();
+      document.getElementById('modalBody').innerHTML = mod.children
+        .map(
+          (group, idx) => `
+            <div class="zine-group">
+              <h3 class="zine-group-title">
+                <span class="zine-group-idx">${String(idx + 1).padStart(2, '0')}</span>
+                <span>${highlightText(group.title, q)}</span>
+              </h3>
+              <ul class="zine-group-list">
+                ${group.items.map((item) => `<li>${highlightText(item, q)}</li>`).join('')}
+              </ul>
+            </div>`
+        )
+        .join('');
+
+      document.getElementById('modalStepIndicator').textContent =
+        `${currentIdx + 1} / ${MODULES.length}`;
+
+      const prevBtn = document.getElementById('modalPrevBtn');
+      const nextBtn = document.getElementById('modalNextBtn');
+      prevBtn.disabled = currentIdx <= 0;
+      nextBtn.disabled = currentIdx >= MODULES.length - 1;
+      prevBtn.dataset.targetId = currentIdx > 0 ? MODULES[currentIdx - 1].id : '';
+      nextBtn.dataset.targetId = currentIdx < MODULES.length - 1 ? MODULES[currentIdx + 1].id : '';
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('modalBody').scrollTop = 0;
+    }
+
+    function closeModal() {
+      state.modalModuleId = null;
+      document.getElementById('detailModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function bindEvents() {
+      const toggleBtn = document.getElementById('toggleExpandBtn');
+      toggleBtn.addEventListener('click', () => {
+        state.expandedAll = !state.expandedAll;
+        toggleBtn.classList.toggle('is-active', state.expandedAll);
+        toggleBtn.setAttribute('aria-pressed', String(state.expandedAll));
+        toggleBtn.textContent = state.expandedAll ? '卡片总览模式' : '展开全部知识点';
+        renderSyllabusGrid();
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      const searchInput = document.getElementById('keywordSearch');
+      const clearBtn = document.getElementById('searchClearBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        clearBtn.classList.toggle('visible', state.query.length > 0);
+        renderSyllabusGrid();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state.query = '';
+        searchInput.value = '';
+        clearBtn.classList.remove('visible');
+        searchInput.focus();
+        renderSyllabusGrid();
+      });
+
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeModal();
+      });
+
+      document.getElementById('modalPrevBtn').addEventListener('click', (e) => {
+        const targetId = e.currentTarget.dataset.targetId;
+        if (targetId) openModal(targetId);
+      });
+
+      document.getElementById('modalNextBtn').addEventListener('click', (e) => {
+        const targetId = e.currentTarget.dataset.targetId;
+        if (targetId) openModal(targetId);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!state.modalModuleId) return;
+        if (e.key === 'Escape') {
+          closeModal();
+        } else if (e.key === 'ArrowLeft') {
+          const idx = MODULES.findIndex((m) => m.id === state.modalModuleId);
+          if (idx > 0) openModal(MODULES[idx - 1].id);
+        } else if (e.key === 'ArrowRight') {
+          const idx = MODULES.findIndex((m) => m.id === state.modalModuleId);
+          if (idx >= 0 && idx < MODULES.length - 1) openModal(MODULES[idx + 1].id);
+        }
+      });
+    }
+
+    renderStats();
+    renderPhaseFilters();
+    renderSyllabusGrid();
+    bindEvents();
+  </script>
+</body>
+</html>
