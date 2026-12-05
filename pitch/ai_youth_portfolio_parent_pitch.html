@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《别用旧地图，带孩子走 AI 时代的新大陆》— 家长深度宣讲逐字稿</title>
+  <title>硅基纪元 · AI 教育品牌宣讲会 — 家长宣讲完整演讲稿</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -21,9 +21,12 @@
       --amber: #b45309;
       --amber-bg: #fffbeb;
       --amber-border: #fde68a;
+      --emerald: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
       --dark-card: #0f172a;
       --dark-card-border: #f59e0b;
-      --sidebar-w: 290px;
+      --sidebar-w: 295px;
       --body-size: 16.5px;
       --body-line: 1.85;
     }
@@ -57,7 +60,7 @@
     }
 
     body.teleprompter-mode .speech-canvas {
-      max-width: 860px;
+      max-width: 880px;
       box-shadow: none;
       border-color: transparent;
       padding: 24px 36px 80px;
@@ -152,7 +155,7 @@
 
     /* Layout */
     .layout {
-      max-width: 1280px;
+      max-width: 1300px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
@@ -234,41 +237,92 @@
       min-width: 0;
     }
 
-    /* H1 */
+    /* Cover Header */
+    .hero-header {
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      background: var(--dark-card);
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
     h1.doc-title {
-      font-size: 30px;
+      font-size: 31px;
       line-height: 1.3;
-      margin: 0 0 18px;
+      margin: 0 0 8px;
       color: #0f172a;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
-    .meta-box {
+    .doc-subtitle {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 12px;
+    }
+
+    .doc-meta-line {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .data-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 16px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .data-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Notice Box */
+    .notice-box {
       background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
       border: 1px solid #dbeafe;
       border-left: 5px solid var(--primary);
       border-radius: 12px;
-      padding: 18px 22px;
-      margin-bottom: 36px;
-    }
-
-    .meta-box-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #1e3a8a;
-      margin: 0 0 8px;
-    }
-
-    .meta-box ul {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--text-secondary);
+      padding: 16px 20px;
+      margin-bottom: 34px;
       font-size: 14.5px;
-    }
-
-    .meta-box li + li {
-      margin-top: 5px;
+      color: #1e3a8a;
     }
 
     /* H2 */
@@ -313,8 +367,8 @@
 
     /* H4 */
     h4.sec-h4 {
-      margin: 22px 0 12px;
-      font-size: 15px;
+      margin: 20px 0 12px;
+      font-size: 14.5px;
       font-weight: 700;
       color: #475569;
       letter-spacing: 0.02em;
@@ -435,6 +489,18 @@
       color: #1e293b;
     }
 
+    /* Safety / Boundary Box */
+    .safety-card {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-left: 5px solid var(--emerald);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0 22px;
+      color: #064e3b;
+      font-size: 15px;
+    }
+
     .pillar-list {
       list-style: none;
       padding-left: 0;
@@ -446,6 +512,24 @@
       border-radius: 10px;
       padding: 14px 18px;
       margin-bottom: 12px;
+    }
+
+    .core-lines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .core-line-card {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      border-top: 4px solid #3b82f6;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
     }
 
     .divider {
@@ -504,7 +588,8 @@
         padding: 0;
       }
 
-      .highlight-quote {
+      .highlight-quote,
+      .core-line-card {
         background: #f8fafc !important;
         color: #0f172a !important;
         border: 1.5px solid #f59e0b;
@@ -523,7 +608,9 @@
 
       .fact-card,
       .stage-box,
-      .meta-box {
+      .notice-box,
+      .safety-card,
+      .data-table {
         break-inside: avoid;
       }
 
@@ -537,8 +624,8 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <span class="topbar-badge">家长宣讲逐字稿</span>
-      <span class="topbar-title">《别用旧地图，带孩子走 AI 时代的新大陆》</span>
+      <span class="topbar-badge">硅基纪元 · 家长宣讲会</span>
+      <span class="topbar-title">从学习者到创造者，让每个孩子都能被世界看到</span>
     </div>
     <div class="topbar-actions">
       <button type="button" class="btn btn-mode" id="modeToggleBtn">
@@ -552,435 +639,523 @@
   </header>
 
   <div class="layout">
-    <aside class="toc-sidebar" aria-label="演讲大纲导航">
-      <div class="toc-heading">演讲结构导航</div>
+    <aside class="toc-sidebar" aria-label="宣讲大纲导航">
+      <div class="toc-heading">宣讲结构导航</div>
       <ul class="toc-list" id="tocList">
-        <li><a class="toc-link toc-h2" href="#sec-1">一、破冰点火（0–3 分钟）</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-1-1">1.1 现场互动破冰</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-overview">宣讲结构总表</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-opening">开场｜AI 时代已经到来</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-1">第一章｜为什么需要 AI 素养教育？</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-1-1">1.1 国家政策演进与全球同频</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-1-2">1.2 断梯困境与科技巨头早培</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-1-3">1.3 未来必备的四个能力层次</a></li>
 
-        <li><a class="toc-link toc-h2" href="#sec-2">二、时代真相（3–10 分钟）</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-2-1">2.1 断梯困境（2022–2026）</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-2-2">2.2 中美政策同频（2025）</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-2-3">2.3 巨头抢跑与“过拟合”</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-2">第二章｜培养 Native AI 人才</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-2-1">2.1 品牌定位与全栈通才观</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-2-2">2.2 三个身份转变与创客案例</a></li>
 
-        <li><a class="toc-link toc-h2" href="#sec-3">三、全球参照系（10–14 分钟）</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-3-1">3.1 美国青少年路径与 MIT 标准</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-3">第三章｜课程体系：四阶段成长</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-3-1">3.1 AI 认知与基础素养</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-3-2">3.2 AI 工具应用与人机协作</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-3-3">3.3 项目实践与创意创造</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-3-4">3.4 成果展示与表达能力培养</a></li>
 
-        <li><a class="toc-link toc-h2" href="#sec-4">四、破局之道（14–21 分钟）</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-4-1">4.1 三维全栈通才公式</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-4-2">4.2 作品集品类切割与升维</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-4-3">4.3 三条信念宣言</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-4">第四章｜教学交付与质量保障</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-4-1">4.1 总部赋能与机构协同交付</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-4-2">4.2 师资认证、质控与透明沟通</a></li>
 
-        <li><a class="toc-link toc-h2" href="#sec-5">五、收尾与邀约（21–25 分钟）</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-5-1">5.1 电影感五年回望</a></li>
-        <li><a class="toc-link toc-h3" href="#sec-5-2">5.2 低门槛体验邀约</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-5">第五章｜学习成果与年度激励</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-5-1">5.1 四大能力收获与成长档案</a></li>
+        <li><a class="toc-link toc-h3" href="#sec-5-2">5.2 学生年度竞赛（规划机制）</a></li>
 
-        <li><a class="toc-link toc-h2 prep-only" href="#sec-appendix">附：控场与避坑速查</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-6">第六章｜安全与合规边界</a></li>
+        <li><a class="toc-link toc-h2" href="#sec-ending">结尾｜让每个孩子都被世界看到</a></li>
+        <li><a class="toc-link toc-h2 prep-only" href="#sec-checklist">附 1｜正式宣讲前内容核验清单</a></li>
+        <li><a class="toc-link toc-h2 prep-only" href="#sec-slogans">附 2｜对外传播核心表达与控场</a></li>
       </ul>
     </aside>
 
     <main class="speech-canvas">
-      <h1 class="doc-title">家长深度宣讲逐字稿：《别用旧地图，带孩子走 AI 时代的新大陆》</h1>
+      <header class="hero-header">
+        <div class="brand-eyebrow">硅基纪元 · AI 教育品牌宣讲会</div>
+        <h1 class="doc-title">家长宣讲完整演讲稿</h1>
+        <div class="doc-subtitle">从学习者到创造者，让每个孩子都能被世界看到</div>
+        <div class="doc-meta-line">建议宣讲时长：20–25 分钟 ｜ 口语化高燃升级版（含政策原文、全球案例与合规核验清单）</div>
+      </header>
 
-      <section class="meta-box">
-        <div class="meta-box-title">演讲基础设定</div>
-        <ul>
-          <li><strong>目标听众：</strong>9–18 岁青少年家长（高认知 / 关注孩子长期竞争力与教育变革）</li>
-          <li><strong>建议时长：</strong>20–25 分钟（前 15 分钟深度洞察与全球真相，后 8 分钟能力模型、作品集解法与体验邀约）</li>
-          <li><strong>情绪基调（高级 Passion）：</strong>不嘶吼、不贩卖廉价焦虑；核心是<strong>「对“过拟合”旧培养方式的克制痛心 + 对时代拐点的清醒笃定 + 对家长与孩子并肩破局的真诚召唤」</strong></li>
-        </ul>
-      </section>
+      <h2 class="sec-h2" id="sec-overview">宣讲结构</h2>
 
-      <!-- SECTION 1 -->
-      <h2 class="sec-h2" id="sec-1">一、破冰点火：听见旧时代崩塌的哨声（0–3 分钟）</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">环节</th>
+            <th>核心内容</th>
+            <th style="width: 20%;">建议时长</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>开场</strong></td><td>AI 时代已经到来，教育正在发生改变</td><td>约 3 分钟</td></tr>
+          <tr><td><strong>第一章</strong></td><td>为什么孩子需要接受 AI 素养教育？</td><td>约 4 分钟</td></tr>
+          <tr><td><strong>第二章</strong></td><td>硅基纪元的教育理念：培养 Native AI 人才</td><td>约 3 分钟</td></tr>
+          <tr><td><strong>第三章</strong></td><td>课程体系：孩子究竟能学到什么？</td><td>约 4 分钟</td></tr>
+          <tr><td><strong>第四章</strong></td><td>教学交付：如何确保孩子真正学有所获？</td><td>约 3 分钟</td></tr>
+          <tr><td><strong>第五章</strong></td><td>学习成果：孩子最终能够获得什么？</td><td>约 3 分钟</td></tr>
+          <tr><td><strong>第六章</strong></td><td>家长最关心的事情：孩子使用 AI，安全吗？</td><td>约 2 分钟</td></tr>
+          <tr><td><strong>结尾</strong></td><td>让每个孩子都能被世界看到</td><td>约 2 分钟</td></tr>
+        </tbody>
+      </table>
 
-      <h3 class="sec-h3" id="sec-1-1">
-        <span class="h3-num">1.1</span>
-        <span>现场互动破冰：把注意力拉回自己孩子身上</span>
-      </h3>
+      <div class="notice-box">
+        <strong>使用说明：</strong>以下为可直接用于家长宣讲的口语化完整稿件。正式对外使用前，请核实课程安排、师资信息、竞赛规则及相关合作资质等具体信息。
+      </div>
 
-      <h4 class="sec-h4">1.1.1 【演讲逐字稿】</h4>
+      <!-- OPENING -->
+      <h2 class="sec-h2" id="sec-opening">开场｜AI 时代已经到来，教育正在发生改变</h2>
 
-      <p>各位家长，晚上好。</p>
+      <h4 class="sec-h4">0.1 【演讲逐字稿】</h4>
 
-      <p>在正式开讲前，我想先借大家 10 秒钟，做一个极其真实的小调查。<span class="cue">[语速平缓，目光扫视全场]</span></p>
+      <p>尊敬的各位家长，大家好！</p>
+
+      <p>非常感谢大家今天来到<strong>硅基纪元</strong>，与我们一起探讨一个和每个孩子未来都息息相关的话题——人工智能，以及 AI 时代的下一代教育。</p>
+
+      <p>在正式开始之前，我想先借大家 10 秒钟，做一个非常真实的小调查，再分享一个问题。<span class="cue">[语速平缓，目光扫视全场]</span></p>
 
       <p>请大家回想一下过去这一周，孩子在电脑、iPad 或者手机前面度过的时间——觉得孩子 <strong>90% 以上的时间都在“消费内容”</strong>（刷视频、打游戏、拿 AI 直接搜答案），而不是在“创造内容”的家长，可以稍微抬一下手吗？</p>
 
       <p><span class="cue">[停顿 3 秒，微笑点头示意]</span></p>
 
-      <p>好，放眼望去，几乎超过八成。那觉得自己对孩子 <strong>5 年后、10 年后走出校门时到底靠什么安身立命</strong>，心里特别笃定、完全不迷茫的家长，请继续举着手？</p>
+      <p>好，感谢各位的坦诚。那紧接着我请大家思考今天最核心的那个问题：<br />
+      <strong>当人工智能已经能够帮助我们写作、编程、设计，甚至参与复杂的问题分析时，我们的孩子未来真正需要具备的能力，究竟是什么？</strong></p>
 
-      <p><span class="cue">[停顿 2 秒，全场几乎全放下手]</span></p>
+      <p>过去，我们谈到教育，更多关注的是知识的积累、考试成绩，以及对既有知识的掌握。但今天，我们正在经历一场非常深刻的时代变化——<strong>16 年的静态知识培养周期</strong>（12 年基础教育 + 4 年大学），正在撞上<strong>每 6 个月迭代一代的指数级人工智能</strong>。</p>
 
-      <p>谢谢各位的坦诚。其实，今天我想先说一句可能有点刺耳、但我憋了很久的实话。<span class="cue">[压低声音，身体微微前倾]</span></p>
+      <p>人工智能正在彻底改变知识获取的方式，也在改变人们解决问题、开展工作和创造价值的方式。以前，一个孩子想要制作一款游戏、设计一个产品，或者开发一个应用程序，可能需要经过很长时间的专业学习，才能真正开始实践。而今天，借助人工智能，孩子可以更高效地获取知识、梳理思路、辅助编程和设计，并逐步将自己的想法转化为实际作品。</p>
 
-      <p>过去这几年，我见过太多焦虑的家长——报了最贵的奥数、刷了最厚的题库、买了传统少儿编程课让孩子背语法。父母拼尽全力，孩子熬到深夜。但很多人没意识到一个残酷的事实：<strong>我们正在用一套工业时代的“旧地图”，拼命给孩子规划一座 AI 时代的“新大陆”。</strong></p>
+      <p><span class="cue">[语气收稳，真诚客观]</span>当然，这并不意味着基础知识和传统学习方式已经不再重要。恰恰相反，当知识获取的门槛逐渐降低，<strong>独立思考、判断信息、提出问题和解决问题的能力</strong>，就变得更加重要。</p>
+
+      <p>所以，我们认为，未来教育需要关注的不仅仅是孩子掌握了多少知识，更重要的是，他们能不能运用知识、理解技术，并借助技术创造新的价值——<strong>别再用工业时代的“旧地图”，去给孩子规划 AI 时代的“新大陆”。</strong>这也是今天我们希望和各位家长共同探讨 AI 素养教育的原因。</p>
 
       <div class="highlight-quote">
         <div class="highlight-quote-label">🔥 金句 Highlight · 建议单页大字 PPT，讲完停顿 2 秒</div>
-        <p class="highlight-quote-text">不是孩子不够努力，不是家长不够用心——而是衡量人才的底层坐标，在过去 36 个月里被彻底重写了。</p>
+        <p class="highlight-quote-text">基础知识决定孩子能不能看懂世界，而提问力、判断力与创造力，才决定孩子能不能在 AI 时代定义未来。</p>
       </div>
 
-      <!-- SECTION 2 -->
-      <h2 class="sec-h2" id="sec-2">二、时代真相：为什么“只考高分、只当专才”正在失效？（3–10 分钟）</h2>
+      <!-- CHAPTER 1 -->
+      <h2 class="sec-h2" id="sec-1">第一章｜为什么孩子需要接受 AI 素养教育？</h2>
 
-      <h3 class="sec-h3" id="sec-2-1">
-        <span class="h3-num">2.1</span>
-        <span>职场真相：“断梯困境（The Broken Ladder）”已经发生</span>
+      <h3 class="sec-h3" id="sec-1-1">
+        <span class="h3-num">1.1</span>
+        <span>国家政策演进与全球同频加速</span>
       </h3>
 
       <div class="fact-card">
-        <div class="fact-card-header">2.1.1 📌 底层深度事实拆解（权威数据与人物原话）</div>
+        <div class="fact-card-header">1.1.1 📌 深度资料锚点（2017–2030 政策原文与地方落地细节）</div>
         <ol>
-          <li>
-            <strong>斯坦福数字经济实验室（Stanford Digital Economy Lab）：</strong>由知名经济学家 Erik Brynjolfsson 领衔的团队，基于全美大型薪酬服务商 ADP 的真实就业大数据追踪发现——生成式 AI 普及后，<strong>22–25 岁年轻软件开发者的就业规模较基准趋势骤降约 20%</strong>；与此同时，<strong>35–49 岁资深工程师人数却保持稳定甚至增长</strong>。研究者将其精准命名为<strong>“锯断职业阶梯的第一级台阶（Sawing off the first rung of the career ladder）”</strong>。
-          </li>
-          <li>
-            <strong>Anthropic（全球顶级大模型 Claude 母公司）CEO Dario Amodei 的两段原话：</strong>
+          <li><strong>国家政策完整演进线：</strong>
             <ul>
-              <li><strong>2025 年 5 月</strong>接受 Axios 专访时公开预警：
-                <blockquote>“作为这项技术的创造者，我们有责任诚实地说出即将发生的事……我认为大多数人根本还没有意识到。”</blockquote>
-                他直言 AI 可能在 <strong>1–5 年内抹去高达 50% 的初级白领岗位</strong>（涵盖软件工程、法律、金融、咨询）。
-              </li>
-              <li><strong>2026 年初</strong>在达沃斯世界经济论坛及长文《技术的青春期（The Adolescence of Technology）》中进一步指出：AI 模型正在接近能够端到端完成大部分基础软件工程工作，<strong>顶尖工程师已经不再逐行写代码，而是全面转向“编排 AI 智能体（Orchestrating AI Agents）”</strong>。</li>
-            </ul>
-          </li>
-        </ol>
-      </div>
-
-      <h4 class="sec-h4">2.1.2 【演讲逐字稿】</h4>
-
-      <p>很多家长会问：“AI 真的有那么紧迫吗？等孩子上大学再学不行吗？”</p>
-
-      <p>让我们不靠猜测，直接看 <strong>2022 到 2026 年</strong>已经发生在真实世界里的三个时间切片。<span class="cue">[切换沉稳叙事语气]</span></p>
-
-      <ul>
-        <li><strong>2022 年底到 2023 年</strong>，大模型刚刚破冰，当时科技大厂的收缩，大家还以为只是经济周期。</li>
-        <li>但到了 <strong>2024 到 2025 年</strong>，结构变了。斯坦福数字经济实验室（Erik Brynjolfsson 团队）调取了全美海量的真实薪酬数据，得出一个让整个教育界后背发凉的结论：<strong>AI 普及之后，35–49 岁资深工程师的岗位不仅没少，反而在增长；但 22–25 岁刚毕业的年轻程序员，就业规模较趋势线骤降了大约 20%。</strong></li>
-        <li>到了 <strong>2026 年</strong>，硅谷给这个现象起了一个极其扎心的名字，叫 <strong>“断梯困境（The Broken Ladder）”</strong>。</li>
-      </ul>
-
-      <p>什么叫“梯子断了”？<span class="cue">[停顿 1 秒，放慢语速]</span></p>
-
-      <p>过去我们这一代人成长，企业是给你留着“新手村”的——刚毕业进去写最基础的代码、改小 Bug、做资料整理、写常规文案，干三年练出手感，再熬成资深专家。但今天，全球顶级大模型 Claude 的创始人 <strong>Dario Amodei</strong> 在 <strong>2025 年 5 月</strong>毫不避讳地说了一句大实话，他说：“作为这项技术的创造者，我们有责任诚实地说出即将发生的事。”他预警，未来 1 到 5 年，<strong>高达 50% 的初级白领岗位</strong>——包括软件工程、金融、法律、咨询里的基础执行活——都会被 AI 吸收。2026 年初他在达沃斯更是挑明：今天优秀的工程师，早已不再一行一行手敲代码，而是在<strong>指挥、编排一群 AI 智能体去完成工程交付</strong>。</p>
-
-      <p>各位，请想一想这个画面：<span class="cue">[声音收轻，直击痛点]</span><br />
-      <strong>16 年的静态教育周期</strong>（12 年中小学 + 4 年大学），撞上 <strong>每 6 个月迭代一代的指数级 AI</strong>。如果孩子寒窗苦读十几年，练就的依然是“听从指令、按标准流程做基础执行”的能力，那等他毕业走出校门的那一天，他辛辛苦苦爬了十几年的那架梯子——<strong>第一级台阶已经被 AI 锯断了。</strong></p>
-
-      <div class="highlight-quote">
-        <div class="highlight-quote-label">🔥 金句 Highlight · 二元对立公式</div>
-        <p class="highlight-quote-text">过去，企业招年轻人是来当“听话的执行者”；未来，社会只奖励能“定义问题、编排 AI、对结果负责的创造者”。</p>
-      </div>
-
-      <h3 class="sec-h3" id="sec-2-2">
-        <span class="h3-num">2.2</span>
-        <span>国家与全球信号：2025 年，中美为何在同一时间按下“加速键”？</span>
-      </h3>
-
-      <div class="fact-card">
-        <div class="fact-card-header">2.2.1 📌 底层深度事实拆解（中美政策原文精读）</div>
-        <ol>
-          <li>
-            <strong>中国政策演进与 2025 双指南原文：</strong>
-            <ul>
-              <li><strong>2017 年</strong>国务院《新一代人工智能发展规划》（国发〔2017〕35号）首次提出中小学设 AI 课；<strong>2022 年</strong>信息科技独立成科；<strong>2023 年 5 月</strong>十八部门提出“在‘双减’中做好科学教育加法”；<strong>2024 年 11 月</strong>教育部明确 <strong>“2030 年前全国中小学基本普及 AI 教育”</strong>。</li>
-              <li><strong>2025 年 5 月</strong>，教育部正式发布《中小学人工智能通识教育指南（2025年版）》与《中小学生成式人工智能使用指南（2025年版）》。其中关于学段规范的<strong>核心原文</strong>写得非常具体：
+              <li><strong>2017 年</strong>：国务院印发《新一代人工智能发展规划》（国发〔2017〕35号），首次明确提出“在中小学阶段设置人工智能相关课程，逐步推广编程教育”。</li>
+              <li><strong>2022–2023 年</strong>：2022 版课标将“信息科技”独立成科；2023 年 5 月教育部等十八部门联合印发《关于加强新时代中小学科学教育工作的意见》，明确要求在“双减”中做好<strong>科学教育加法</strong>。</li>
+              <li><strong>2024 年 11 月</strong>：教育部办公厅印发《关于加强中小学人工智能教育的通知》，首次明确全国时间表——<strong>力争到 2030 年前在中小学基本普及人工智能教育</strong>，并根据不同年龄阶段学生认知特点分层开展。</li>
+              <li><strong>2025 年 4 月 16 日</strong>：教育部、中央网信办、国家发改委、科技部等九部门联合发布的《教育部等九部门关于加快推进教育数字化的意见》（教办〔2025〕3号）正式对外公布，明确要求<strong>“全面推进智能化，促进人工智能助力教育变革”</strong>，统筹推进大中小学人工智能教育一体化，鼓励开发人工智能特色课程。</li>
+              <li><strong>2025 年 5 月</strong>：教育部基础教育教学指导委员会发布《中小学人工智能通识教育指南（2025年版）》与《中小学生成式人工智能使用指南（2025年版）》，其核心学段规范<strong>原文</strong>明确指出：
                 <blockquote>“小学阶段禁止学生独自使用开放式内容生成功能，教师可在课内适当使用辅助教学；初中阶段可适度探索生成内容的逻辑性分析；高中阶段允许结合技术原理开展探究性学习。”</blockquote>
               </li>
-              <li>培养路径明确要求<strong>“分层递进、螺旋上升”</strong>：小学重体验感知与隐私伦理启蒙；初中重经典机器学习逻辑与批判性思考；高中重智慧城市、AI 辅助医疗等真实场景的系统创新与社会影响评估。</li>
-              <li><strong>地方教育局落地（2025 春/秋起）：</strong>北京市教委明确 2025 秋起全市中小学普及，<strong>每学年不少于 8 课时</strong>；广东省教育厅明确小学 1–4 年级不少于 6 课时/年、5–6 年级不少于 10 课时/年，初高中不少于每两周 1 课时。</li>
+              <li><strong>地方教育局密集落地（2025 春/秋起）：</strong>北京市教委明确 2025 年秋季学期起全市中小学全面开展 AI 通识教育，<strong>每学年不少于 8 课时</strong>；广东省教育厅部署小学 1–4 年级不少于 6 课时/年、5–6 年级不少于 10 课时/年、初高中不少于每两周 1 课时。</li>
             </ul>
           </li>
-          <li>
-            <strong>美国同步动作（2025 年 4 月）：</strong>白宫签署第 <strong>14277 号行政令（EO 14277: Advancing Artificial Intelligence Education for American Youth）</strong>，具体规定四大抓手：① 成立白宫 AI 教育特别工作组（OSTP 牵头）；② 发起全国性<strong>“总统 AI 挑战赛（Presidential AI Challenge）”</strong>，明确考核学生用 AI 解决真实社区痛点的能力；③ 教育部将联邦拨款优先倾斜给 K-12 AI 课程与师资；④ 劳工部与国家科学基金会（NSF）直接把 AI 学徒制与早期科研训练向青少年开放。
-          </li>
+          <li><strong>全球同频对照（2025 年 4 月美国白宫第 14277 号行政令）：</strong>几乎同一时间，美国签署 EO 14277（<em>Advancing Artificial Intelligence Education for American Youth</em>），成立白宫 AI 教育特别工作组，发起全国性<strong>“总统 AI 挑战赛（Presidential AI Challenge）”</strong>考核学生用 AI 解决真实社区问题的能力，并将 K-12 师资与早期科研资源全面向青少年倾斜。</li>
         </ol>
       </div>
 
-      <h4 class="sec-h4">2.2.2 【演讲逐字稿】</h4>
+      <h4 class="sec-h4">1.1.2 【演讲逐字稿】</h4>
 
-      <p>这件事，不仅我们在焦虑，<strong>国家层面的战略紧迫感比任何一个家庭都要强烈得多。</strong></p>
+      <p>我们先从国家教育发展趋势和全球同频节奏来看。</p>
 
-      <p>大家看一组极其震撼的时间巧合：<span class="cue">[语速加快，像敲鼓点]</span></p>
+      <p>人工智能教育已经不再只是一个行业热点，而是正式进入了国家基础教育发展的顶层规划。很多家长可能听过一些新闻，但今天我把时间线和文件原文摊开给各位看：<span class="cue">[语速沉稳，节奏清晰]</span></p>
 
       <ul>
-        <li><strong>2025 年 4 月</strong>，美国白宫签发了第 <strong>14277 号行政令</strong>，直接把 K-12 青少年 AI 教育上升为国家战略。他们文件里写得非常具体：不只讲概念，而是由白宫科技政策办公室牵头成立特别工作组，发起全国性的 <strong>“总统 AI 挑战赛”</strong>，考核孩子们怎么用 AI 去解决真实社区里的具体问题，甚至由联邦劳工部和国家科学基金会直接给青少年开 AI 实践与早期科研通道。</li>
-        <li><strong>仅仅隔了一个月——2025 年 5 月</strong>，中国教育部紧跟着正式发布了两份重磅文件：《中小学人工智能通识教育指南（2025年版）》和《中小学生成式人工智能使用指南（2025年版）》。紧接着 2025 年秋季开学，北京、广东等一线省市教育局全面落地硬性课时——北京要求每学年不少于 8 课时，广东要求小学 6 到 10 课时、初高中每两周 1 课时，全国目标直指 <strong>2030 年前全面普及</strong>。</li>
+        <li>从 <strong>2017 年</strong>国务院首次提出中小学设 AI 课，到 <strong>2024 年 11 月</strong>教育部发布《关于加强中小学人工智能教育的通知》，国家第一次给出一张硬性时间表：<strong>力争到 2030 年前在中小学基本普及人工智能教育</strong>，并且必须按年龄认知特点分层推进。</li>
+        <li>紧接着到了 <strong>2025 年</strong>，几乎是中美同频按下加速键——<strong>2025 年 4 月</strong>，美国签发第 14277 号行政令，启动“总统 AI 挑战赛”，直接把 K-12 AI 素养上升为国家战略；同月 <strong>4 月 16 日</strong>，我国《教育部等九部门关于加快推进教育数字化的意见》（教办〔2025〕3号）正式发布，统筹推进大中小学人工智能教育一体化；紧接着 <strong>5 月</strong>，教育部又发布了《中小学人工智能通识教育指南》和《中小学生成式人工智能使用指南（2025年版）》。</li>
+        <li>随后从 <strong>2025 年秋季学期起</strong>，北京（每学年不少于 8 课时）、广东（小学 6 到 10 课时、初高中每两周 1 课时）等省市教育局也已全面落地课表。</li>
       </ul>
 
-      <p>但很多家长只听说发了文件，<strong>却没真正读过文件里到底怎么说的。</strong>我今天把教育部 2025 年指南里最核心的一段原文念给大家听：<span class="cue">[放慢语速，字正腔圆]</span></p>
+      <p>但很多家长只知道“发了指南”，<strong>却没细看指南里到底写了什么。</strong>我把 2025 年指南里最关键的一段原文念给大家听：<span class="cue">[放慢语速，字正腔圆]</span></p>
 
       <div class="speech-quote">
         “小学阶段禁止学生独自使用开放式内容生成功能，教师可在课内适当使用辅助教学；初中阶段可适度探索生成内容的逻辑性分析；高中阶段允许结合技术原理开展探究性学习。”
       </div>
 
-      <p>各位品一品国家这段话背后的深意！<br />
-      第一，国家<strong>绝不是</strong>让孩子回家自己打开一个聊天框“陪 AI 聊天”或者让 AI 帮写作业——那不仅违规，而且会把孩子的思考能力彻底废掉。<br />
-      第二，国家要的是<strong>“分层递进、螺旋上升”</strong>的真素养：小学建立直觉体验和伦理护栏，初中拆解底层逻辑和批判性思考，高中去做智慧城市、AI 医疗这样的<strong>真实场景系统创新</strong>。</p>
+      <p>从这些政策原文可以非常清楚地看出两件事：<br />
+      第一，<strong>AI 教育绝不是让孩子越早自己打开聊天框瞎聊越好，更不是让孩子依赖 AI 替自己写作业、完成学习任务</strong>——那不仅违背学段规范，更会伤及独立思考。<br />
+      第二，校内每学年 8 到 10 课时的通识普及，解决的是“公平普惠与基础认知”；而真正决定孩子未来差距的<strong>深度工程实践、真实项目创造与个性化指导</strong>，正需要合规、系统的校外高质量场景来承接补充。</p>
 
-      <p>可现实的落差在哪里？<span class="cue">[停顿 2 秒，眼神锁定台下家长]</span><br />
-      公立校内一学年 8 到 10 节大班课，完成了国家最了不起的“公平普惠与通识底线”；<strong>但要让孩子真正从“听过 AI”跨入“能用 AI 做出真实系统”，校内这 8 节课远远不够。这中间的巨大空白，正是未来 5 年拉开同龄人认知代差的分水岭。</strong></p>
-
-      <h3 class="sec-h3" id="sec-2-3">
-        <span class="h3-num">2.3</span>
-        <span>产业抢跑信号：为什么张一鸣隐退多年，复出第一件事是做“青少年早培”？</span>
+      <h3 class="sec-h3" id="sec-1-2">
+        <span class="h3-num">1.2</span>
+        <span>职场“断梯困境”与科技巨头早培信号</span>
       </h3>
 
       <div class="fact-card">
-        <div class="fact-card-header">2.3.1 📌 底层深度事实拆解（张一鸣原话与大厂早培细节）</div>
+        <div class="fact-card-header">1.2.1 📌 深度资料锚点（斯坦福数据、Dario Amodei 预警与张一鸣/腾讯早培信号）</div>
         <ol>
-          <li>
-            <strong>张一鸣 × 上海交大俞勇「知春创新中心」（2025 年 10 月 9 日）：</strong>
+          <li><strong>斯坦福数字经济实验室（Stanford Digital Economy Lab, 2025–2026）：</strong>由 Erik Brynjolfsson 领衔追踪全美 ADP 真实薪酬数据发现，生成式 AI 普及后，<strong>22–25 岁年轻软件开发者就业规模较基准趋势骤降约 20%</strong>，而 <strong>35–49 岁资深工程师人数保持稳定甚至增长</strong>，研究者称之为“锯断职业阶梯的第一级台阶（The Broken Ladder / 断梯困境）”。</li>
+          <li><strong>Anthropic CEO Dario Amodei 公开预警：</strong>2025 年 5 月直言 AI 可能在 1–5 年内重构大量初级白领执行岗位；2026 年初进一步指出，优秀工程师正全面转向<strong>“编排 AI 智能体（Orchestrating AI Agents）”</strong>，而非逐行手敲基础样板代码。</li>
+          <li><strong>国内大厂早培全面前移至中学生阶段：</strong>
             <ul>
-              <li>字节跳动创始人张一鸣隐退多年后首次公开亮相，与上海交大 ACM 班创始人俞勇在上海徐汇创办民办非营利机构——<strong>知春创新中心</strong>。</li>
-              <li><strong>招募对象与条件：</strong>重点面向 <strong>16–18 岁</strong>对计算机与 AI 有热情的青少年招收全职预备研究员，<strong>不收一分学费、免费提供食宿与设备、甚至还发月薪津贴</strong>，目标用 5 年时间培养出能产出有影响力开源作品的顶尖创新人才。</li>
-              <li><strong>张一鸣现场金句原话（“过拟合”批判）：</strong>他在演讲中借用机器学习的 <strong>“过拟合（Overfit）”</strong> 概念一针见血地指出：
+              <li><strong>张一鸣 × 上海交大俞勇「知春创新中心」（2025 年 10 月 9 日）：</strong>面向 <strong>16–18 岁</strong>青少年招收全职预备研究员（免学费、包食宿设备并发津贴），张一鸣在演讲中借机器学习<strong>“过拟合（Overfit）”</strong>概念发出警示：
                 <blockquote>“有的人才可能专业知识扎实，也有‘高精准’的技能，但面对创新任务就不行了。”</blockquote>
-                （注：所谓“过拟合”，就是把已知题库背得滚瓜烂熟、甚至连噪音都背下来，可一旦遇到真实世界的未知问题就瞬间失效。）
               </li>
+              <li><strong>腾讯 × 清华「犀牛鸟中学科学人才培养计划」（2020 年起，2026 年第七届）：</strong>面向全球 8–12 年级中学生开展大模型与前沿科研实训；另有腾讯青科实训营（2016 起）及 2025 年 10 月启动的青云奖学金，将算力与真实课题直接配给年轻研究者。</li>
             </ul>
-          </li>
-          <li>
-            <strong>腾讯 × 清华「犀牛鸟中学科学人才培养计划」（2020 年发起，2026 年第七届）：</strong>面向全球 <strong>8–12 年级</strong>中学生，采用“科研基础课 + 真实科研项目实践”双轨制，由清华/北大青年学者和企业专家带队，围绕大模型、生物计算等前沿课题做真实探究。同步配套<strong>腾讯青科实训营</strong>（2016 起，升级至大模型与具身智能 PBL 实训）以及 <strong>2025 年 10 月启动的腾讯青云奖学金</strong>（人均 20 万现金 + 30 万云异构算力）。
           </li>
         </ol>
       </div>
 
-      <h4 class="sec-h4">2.3.2 【演讲逐字稿】</h4>
+      <h4 class="sec-h4">1.2.2 【演讲逐字稿】</h4>
 
-      <p>如果说政策还让您觉得离生活有点远，那我们看看中国最顶尖的科技创始人，正在用真金白银押注什么。</p>
+      <p>除了政策信号，产业界发生的变化其实更值得每一位父母警醒。<span class="cue">[语气转为冷静、客观]</span></p>
 
-      <p><strong>2025 年 10 月 9 日</strong>，隐退多年的字节跳动创始人张一鸣，第一次公开露面。他没去发新 App，也没去讲商业财报，而是和上海交大 ACM 班创始人俞勇一起，在上海徐汇创办了一家非营利机构——<strong>知春创新中心</strong>。</p>
+      <p>从 <strong>2022 到 2026 年</strong>，科技行业发生了一件极具冲击力的事。斯坦福数字经济实验室追踪了全美庞大的真实就业数据，发现了一个“断层”：AI 普及后，35 到 49 岁资深工程师的岗位稳中有升，但 <strong>22 到 25 岁刚入行的年轻程序员，就业规模骤降了大约 20%</strong>。</p>
 
-      <p>你们知道他们招什么人吗？<strong>重点面向 16 到 18 岁的青少年</strong>。不收学费、包食宿、配顶级设备，还给孩子发月薪，目标就一个：用 5 年时间，培养出能做出有全球影响力开源作品的创新者。</p>
+      <p>为什么？因为过去留给年轻人的“新手村”——写基础代码、整理基础文档、做简单测试——正在被 AI 快速吸收。Anthropic 的 CEO Dario Amodei 在 2026 年初甚至直接挑明：优秀的工程师早就不再逐行手敲基础代码，而是在<strong>编排一群 AI 智能体去完成交付</strong>。硅谷把这种现象叫做<strong>“断梯困境”</strong>——只靠机械执行吃饭的那第一级台阶，正在消失。</p>
 
-      <p>那天张一鸣讲了一段话，我建议每一位家长都刻在脑子里。他用了一个 AI 领域的专业词，叫 <strong>“过拟合（Overfit）”</strong>。他说：</p>
+      <p>也正因如此，国内最顶尖的科技巨头已经不等大学毕业才抢人了。<strong>2025 年 10 月 9 日</strong>，张一鸣联合上海交大俞勇老师创办<strong>知春创新中心</strong>，直接面向 <strong>16 到 18 岁的青少年</strong>。他在现场用了一个特别精准的 AI 词汇，叫<strong>“过拟合（Overfit）”</strong>：</p>
 
       <div class="highlight-quote">
         <div class="highlight-quote-label">🔥 金句 Highlight · 张一鸣 2025.10 原话引用</div>
         <p class="highlight-quote-text">“有的人才可能专业知识扎实，也有‘高精准’的技能，但面对创新任务就不行了。”</p>
       </div>
 
-      <p>什么叫教育里的“过拟合”？<span class="cue">[声音放慢，重读]</span><br />
-      就是我们的孩子在已知的题库里反复刷题，把每一种固定题型练到 99 分的“高精准”，甚至把考纲里的边角料背得滚瓜烂熟——<strong>可一旦走出考场，面对真实世界里没有标准答案的复杂问题，脑子瞬间宕机！</strong></p>
+      <p>死记硬背标准题库、练出“高精准做题肌肉”，却一遇到现实世界里的未知新问题就束手无策——这就是教育里的“过拟合”。无论是知春创新中心，还是腾讯联合清华办了七届的<strong>犀牛鸟中学科学人才培养计划</strong>（面向 8 到 12 年级中学生），巨头们正在把算力和导师资源全部往中学阶段下沉。</p>
 
-      <p>你看，不管是张一鸣亲自下场办的知春创新中心，还是腾讯联合清华办了七届的 <strong>犀牛鸟中学科学人才培养计划</strong>（专门带初二到高三的学生用大模型做真实课题），还是华为把昇腾生态不断往中学下沉——科技巨头已经用行动把“抢人线”从大学毕业前移到了<strong>初高中阶段</strong>。而他们最怕招到的，就是“过拟合的做题机器”；他们最渴求的，是<strong>在真实世界里动过手、踩过坑、能独立思考并拥抱不确定性的创造者</strong>。</p>
+      <h3 class="sec-h3" id="sec-1-3">
+        <span class="h3-num">1.3</span>
+        <span>未来孩子必备的四个递进能力层次</span>
+      </h3>
 
-      <!-- SECTION 3 -->
-      <h2 class="sec-h2" id="sec-3">三、全球参照系：美国十几岁的孩子，是怎么把想法变成现实的？（10–14 分钟）</h2>
+      <h4 class="sec-h4">1.3.1 【演讲逐字稿】</h4>
 
-      <h3 class="sec-h3" id="sec-3-1">
-        <span class="h3-num">3.1</span>
-        <span>真实路径拆解：17 岁高中生如何走完从“痛点”到“市场验证”？</span>
+      <p>所以我们真正希望培养的，是孩子理解人工智能的基本原理，知道人工智能能够做什么、不能做什么，能够合理使用 AI 工具，同时具备独立判断和创造实践的能力。我们可以把未来孩子需要具备的能力理解为四个递进的层次：</p>
+
+      <ol>
+        <li><strong>第一，是 AI 认知能力。</strong>孩子需要理解人工智能是什么，它如何工作，能够应用在哪些场景，以及它可能存在怎样的局限。</li>
+        <li><strong>第二，是 AI 应用能力。</strong>孩子需要学会如何向 AI 提出问题，如何有效地与 AI 协作，如何判断和核验 AI 给出的信息，而不是简单地复制生成结果。</li>
+        <li><strong>第三，是 AI 创造能力。</strong>当孩子掌握了一定的知识和工具之后，就应该逐步尝试利用 AI 完成真实任务，例如设计、编程、应用开发和创意项目。</li>
+        <li><strong>第四，是面向未来的综合能力。</strong>包括逻辑思维、创新能力、问题解决能力、沟通表达能力，以及对技术和社会责任的理解。</li>
+      </ol>
+
+      <p>这几个层次并不是孤立存在的，而是一个逐步递进的成长过程。我们希望孩子最终能够从被动地接受知识，逐渐转变为主动地探索问题、创造作品。这也是硅基纪元开展 AI 素养教育的出发点。</p>
+
+      <!-- CHAPTER 2 -->
+      <h2 class="sec-h2" id="sec-2">第二章｜硅基纪元的教育理念：培养 Native AI 人才</h2>
+
+      <h3 class="sec-h3" id="sec-2-1">
+        <span class="h3-num">2.1</span>
+        <span>品牌定位与 Native AI 全栈通才观</span>
+      </h3>
+
+      <h4 class="sec-h4">2.1.1 【演讲逐字稿】</h4>
+
+      <p>那么，面对这样的时代变化，<strong>硅基纪元</strong>希望做什么？</p>
+
+      <p>我们的品牌定位非常清晰：<strong>以 AI 素养教育，培养 Native AI 人才。</strong></p>
+
+      <p>这里有一个核心关键词，叫作 <strong>Native AI（AI 原住民）</strong>。我们希望孩子从学习阶段就能够建立与人工智能协作的思维方式，把 AI 作为理解世界、解决问题和创造价值的重要工具。</p>
+
+      <p>我们并不是希望孩子只会使用某一个 AI 软件，也不是希望孩子成为某个模型或平台的操作人员。因为 AI 工具本身一直在更新——今天流行的工具，未来可能会被新的技术替代；今天需要复杂操作才能完成的任务，未来也可能通过更简单的方式实现。所以，比掌握某一个工具更重要的，是孩子能不能建立持续学习和适应技术变化的能力。</p>
+
+      <p>在过去，社会喜欢“单一技能专才”；但在 AI 时代，单点执行技能的成本正在趋近于零，真正稀缺的是具备<strong>“AI 思维 × 商业与用户思维 × 工程思维”</strong>的<strong>全栈通才（Generalist）</strong>，也就是把 <strong>OPC（一人独立创造力启蒙 / 迷你产品经理思维）</strong> 融入孩子的项目实践——不是让未成年人违规经商，而是从小懂得从“别人真正的痛点”出发去创造、去验证。</p>
+
+      <div class="highlight-quote">
+        <div class="highlight-quote-label">🔥 金句 Highlight · 建议单页大字 PPT</div>
+        <p class="highlight-quote-text">当 AI 负责 10 秒生成 100 个方案时，孩子真正的护城河不再是“记住答案”，而是品味（Taste）、判断力（Judgment），以及对结果负责的主导权（Agency）。</p>
+      </div>
+
+      <h3 class="sec-h3" id="sec-2-2">
+        <span class="h3-num">2.2</span>
+        <span>三个身份转变、全球创客参照与小游戏案例</span>
       </h3>
 
       <div class="fact-card">
-        <div class="fact-card-header">3.1.1 📌 底层深度事实拆解（美国青少年创客案例 + MIT 官方评审标准）</div>
-        <ol>
-          <li>
-            <strong>标杆案例：Zach Yadegari（Cal AI 联合创始人，2024–2026 全时间线）：</strong>
-            <ul>
-              <li><strong>7–10 岁：</strong>迷上游戏，但没停留在当玩家，而是通过做小游戏自学编程；10 岁就开始教别人写代码。</li>
-              <li><strong>14–16 岁：</strong>上高中时发现同学在学校电脑上玩游戏的痛点，搭建了 <em>Totally Science</em> 游戏聚合站，累计吸引超 <strong>500 万用户</strong>，<strong>16 岁以 10 万美元完成首次项目退出</strong>。</li>
-              <li><strong>2024 年 5 月（17 岁高三）：</strong>自己健身增肌时嫌手动记卡路里太麻烦，顺手调用最新多模态视觉大模型 API，与伙伴开发上线 <strong>Cal AI</strong>（拍张照片自动算热量）。</li>
-              <li><strong>2025 年 4 月（引爆全美教育大讨论）：</strong>手握 <strong>4.0 满分 GPA + ACT 34 高分 + 千万级营收 AI 产品</strong>，却在申请季被 18 所顶尖名校拒了 15 所（包括多所藤校、斯坦福、MIT），在海外社交平台引发关于“传统名校标尺 vs 真实世界创造力”的大辩论。</li>
-              <li><strong>2026 年初：</strong>产品年营收飙升至约 <strong>4000 万美元</strong>，被全球健身巨头 <strong>MyFitnessPal</strong> 正式收购。</li>
-            </ul>
-          </li>
-          <li>
-            <strong>MIT Maker Portfolio（麻省理工创客作品集）官方真实评审标准：</strong>
-            <ul>
-              <li>通过 SlideRoom 提交，官方明确拒绝“照着教程复刻”或“套壳玩具”，要求项目必须满足 <strong>Substantial, Original, and Technically Creative（扎实、原创、具备技术创造力）</strong>；</li>
-              <li>申请人必须填写详尽的 <strong>Maker Questionnaire</strong>（拆解 <em>What</em> 做了什么、<em>How</em> 怎么造的、<em>Why</em> 为什么要做），随后系统会将作品精准分发给对应领域的 MIT 教授或校友工程师逐一审阅；</li>
-              <li>最多支持上传 <strong>25 份工程附件</strong>（系统架构图、实机演示视频、技术白皮书），重点考察<strong>“个人真实贡献度、架构权衡取舍、以及遇到 Bug 时的排错（Troubleshooting）历程”</strong>。</li>
-            </ul>
-          </li>
-        </ol>
+        <div class="fact-card-header">2.2.1 📌 深度资料锚点（全球青少年创客代表性路径：Zach Yadegari / Cal AI, 2024–2026）</div>
+        <ul>
+          <li><strong>早期造物启蒙（7–16 岁）：</strong>纽约长岛普通高中生 Zach Yadegari 7 岁从喜欢玩游戏起步转为自学写游戏；14 岁搭建面向校园的聚合网站吸引超 <strong>500 万用户</strong>，16 岁完成 <strong>10 万美元</strong>首次项目退出。</li>
+          <li><strong>真实痛点与 AI 杠杆（2024 年 5 月，17 岁）：</strong>自己健身增肌时嫌手动记热量太麻烦，调用最新视觉大模型 API，与同伴开发上线 <strong>Cal AI</strong>（拍照自动算卡路里）。</li>
+          <li><strong>全球教育热议与市场验证（2025–2026）：</strong>2025 年 4 月其高分却被多数传统名校拒录曾引发全美关于“传统分数标尺 vs 真实创造力”的大讨论；2026 年初 Cal AI 年营收达约 <strong>4000 万美元</strong>并被巨头 MyFitnessPal 收购。</li>
+          <li><strong>合规教学提炼：</strong>我们绝不鼓励未成年人退学创业，而是提炼他们身上可复制的四个素养基因——<strong>真实痛点自驱、公开上线验证、善用 AI 工具杠杆、听取用户反馈持续迭代</strong>。</li>
+        </ul>
       </div>
 
-      <h4 class="sec-h4">3.1.2 【演讲逐字稿】</h4>
+      <h4 class="sec-h4">2.2.2 【演讲逐字稿】</h4>
 
-      <p>说到这里，可能有些家长会想：“张一鸣找的是万中无一的天才，普通孩子能做到吗？”</p>
+      <p>在硅基纪元，我们希望帮助孩子完成三个身份上的跃迁：</p>
 
-      <p>我想给大家讲一个大洋彼岸、就发生在 <strong>2024 到 2026 年</strong>的真实故事。主角叫 <strong>Zach Yadegari</strong>，一个纽约长岛的普通高中生。</p>
+      <ul>
+        <li><strong>第一，从知识的学习者，转变为主动探索者。</strong>我们鼓励孩子提出问题，而不仅仅是等待老师给出答案。当孩子面对一个问题时，我们希望他能够主动思考：问题在哪里？为什么会出现？有没有其他解决方式？</li>
+        <li><strong>第二，从 AI 的使用者，转变为 AI 的协作者。</strong>我们希望孩子学会如何向 AI 表达自己的需求，如何拆解任务，如何判断生成结果，并在人工智能的辅助下完成自己的目标。</li>
+        <li><strong>第三，从想法的提出者，转变为真正的创造者。</strong>我们希望孩子不只是停留在一个想法上，而是能够通过学习和实践，把想法逐步变成看得见、能够展示、能够不断优化的作品。</li>
+      </ul>
 
-      <p>他不是什么神童出身。7 岁那年他和所有男孩子一样爱打游戏，但他走了一步不一样的路——从“玩游戏”变成了“自己做游戏”。14 岁读高中，他写了一个小网站，意外吸引了超过 <strong>500 万用户</strong>，16 岁把网站卖了 <strong>10 万美金</strong>。</p>
+      <p>看看大洋彼岸，就在 <strong>2024 到 2026 年</strong>，纽约一个 17 岁的高中生 <strong>Zach Yadegari</strong>，因为自己健身时觉得手动记卡路里太麻烦，顺手调用视觉大模型 API 做出了拍照算热量的 App（Cal AI），2026 年初被行业巨头收购。我们当然<strong>绝不主张</strong>孩子退学创业，但这个真实案例向所有父母证明了一件事：<strong>当孩子具备了发现真实痛点、善用 AI 杠杆、并敢于把作品公开发布接受反馈的思维时，年龄从来不是创造力的天花板。</strong></p>
 
-      <p>真正让他震动硅谷的，是 <strong>2024 年 5 月</strong>。当时他才 17 岁，正在备战高考、同时在健身房增肌。他发现市面上的热量记录软件太难用了，每吃一口饭都要手动称重、打字输入。换作一般人，吐槽两句就完了；但他想了一件事：<strong>“现在视觉大模型 API 刚刚开放，我能不能做一个‘拍张照就自动算卡路里’的 App？”</strong></p>
+      <p>回到我们自己的课堂，举一个最常见的例子。<br />
+      假设一个孩子希望设计一款属于自己的小游戏。我们绝不会简单地让他打开 AI，输入一句话，然后直接生成一个现成的游戏。我们更希望引导他像一个小小产品架构师一样去思考：</p>
 
-      <p>于是他和两个同龄朋友在课余时间上线了 <strong>Cal AI</strong>。结果怎么样？产品迅速病毒式传播。到了 <strong>2026 年初</strong>，这个高中生做出来的 AI 应用年营收冲到了惊人的 <strong>4000 万美金</strong>，被全球健身巨头 MyFitnessPal 正式收购！</p>
+      <ul>
+        <li>这款游戏想解决什么问题、带来什么体验？</li>
+        <li>面向什么样的用户（比如同学还是弟弟妹妹）？</li>
+        <li>游戏规则和胜负机制应该如何设计？</li>
+        <li>画面和交互应该是什么样的？</li>
+        <li>如果程序报错或者玩家觉得不好玩，又应该如何排查、分析和修改？</li>
+      </ul>
 
-      <p>各位，讲这个故事，我<strong>绝不是</strong>要鼓励孩子明天去退学创业——那不合规，也绝不是负责任的教育。<span class="cue">[语气瞬间收稳，严肃诚恳]</span><br />
-      我真正想让您看到的，是这群美国青少年身上 <strong>4 个完全可以复制的成长基因</strong>：</p>
-
-      <ol>
-        <li><strong>真实痛点自驱：</strong>他们从不在课本里找假题目，而是盯着生活里让自己不爽的真问题动手解决；</li>
-        <li><strong>公开上线习惯（Ship Fast）：</strong>他们的作品从来不躺在自己的本地文件夹里交差，而是第一时间发到 App Store、Product Hunt、GitHub，让真实陌生人去用、去挑刺；</li>
-        <li><strong>极致的 AI 杠杆：</strong>他们不执着于从零手写十万行代码，而是用最新 AI 能力，以两三人的力量撬动过去一家几十人公司的交付；</li>
-        <li><strong>懂传播、懂迭代：</strong>他们把“做出来”和“有人用”当成同一件事。</li>
-      </ol>
-
-      <p>甚至你去看全球最顶尖理工名校 <strong>MIT 的 Maker Portfolio（创客作品集）</strong> 官方评审标准，你会发现底层逻辑一模一样！MIT 招生官明确写着：我们不要照着教程复刻的套壳项目，我们要看你<strong>“做了什么（What）、怎么造的（How）、为什么做（Why）”</strong>；你可以提交多达 25 份架构图、视频和白皮书，交由专业教授审阅——他们死盯的只有三件事：<strong>你个人的真实贡献是什么？你在架构里做了什么权衡？你踩了哪些坑、又是怎么排查修复的？</strong></p>
+      <p>在这个过程中，AI 可以成为孩子的协作伙伴，但创意、判断、决策和最终的成果，仍然需要孩子自己参与完成。</p>
 
       <div class="highlight-quote">
-        <div class="highlight-quote-label">🔥 金句 Highlight · 认知破壁</div>
-        <p class="highlight-quote-text">成绩单只能证明孩子“答对过已知的题”；而一份真实上线的 AI 作品集，才能证明孩子“解决过未知的难题”。</p>
+        <div class="highlight-quote-label">🔥 金句 Highlight · 硅基纪元核心教育观</div>
+        <p class="highlight-quote-text">我们真正关注的，不是 AI 替孩子完成了多少工作，而是孩子借助 AI 成长了多少。</p>
       </div>
 
-      <!-- SECTION 4 -->
-      <h2 class="sec-h2" id="sec-4">四、破局之道：AI 原住民的生存公式与“作品集”解法（14–21 分钟）</h2>
+      <p>这就是硅基纪元所坚持的教育理念。</p>
+
+      <!-- CHAPTER 3 -->
+      <h2 class="sec-h2" id="sec-3">第三章｜课程体系：孩子究竟能学到什么？</h2>
+
+      <h4 class="sec-h4">3.0 【演讲逐字稿】</h4>
+
+      <p>接下来，我相信也是各位家长最关心的一个问题：孩子来到硅基纪元，具体学什么？</p>
+
+      <p>我们不是以单一软件教学为核心——因为软件半年就会换代——而是围绕 <strong>AI 素养、工具应用、项目实践和作品展示</strong>，建立了一套逐步递进的课程成长体系。整个学习过程，可以清晰地理解为四个阶段：</p>
+
+      <h3 class="sec-h3" id="sec-3-1">
+        <span class="h3-num">3.1</span>
+        <span>第一阶段：AI 认知与基础素养</span>
+      </h3>
+      <p>首先，我们要让孩子真正认识人工智能。在这个阶段，孩子将逐步了解人工智能的基本概念、发展方向、常见应用场景，以及 AI 在日常生活中的实际作用——例如人工智能如何帮助我们识别图像、处理语言、生成内容，以及如何参与信息分析和问题解决。</p>
+      <p>更重要的是，除了了解 AI <strong>能够做什么</strong>，我们从第一节课就会严抓它<strong>不能做什么</strong>：AI 生成的信息为什么会产生“幻觉”、为什么必须核验事实？为什么不能随意向 AI 输入个人隐私？使用 AI 时应该如何尊重他人的知识产权？<strong>我们希望孩子从一开始就建立正确的技术认知和边界感，而不是只学会点按钮，却不懂背后的规则。</strong></p>
+
+      <h3 class="sec-h3" id="sec-3-2">
+        <span class="h3-num">3.2</span>
+        <span>第二阶段：AI 工具应用与人机协作</span>
+      </h3>
+      <p>在具备基础认知之后，孩子将逐步进入 AI 工具应用阶段。我们会根据课程任务和学生的年龄、基础情况，选择适配、合规的 AI 工具与应用场景。</p>
+      <p>导师会手把手引导孩子学习<strong>“问题定义（Problem Framing）”与“多轮拆解”</strong>——如何写出清晰的需求描述，如何把一个大任务拆成几步与 AI 进行多轮对话，以及最关键的：<strong>如何对 AI 生成的结果进行逻辑分析、交叉核验、筛选和人工修改。</strong>在这个过程中，孩子会彻底明白：AI 不是替自己思考的“答案机器”，而是一支听自己调度的“数字小分队”。</p>
+
+      <h3 class="sec-h3" id="sec-3-3">
+        <span class="h3-num">3.3</span>
+        <span>第三阶段：项目实践与创意创造</span>
+      </h3>
+      <p>这是我们极其重视的一个核心环节。因为真正的学习，不应该只停留在听懂知识和完成练习上——孩子必须有机会把想法做成真实的作品。</p>
+      <p>因此，硅基纪元将围绕<strong>项目制学习（PBL）</strong>，为孩子设计不同主题的实践任务。例如：孩子可以尝试利用 AI 进行创意设计，把想法转化为视觉作品；可以结合编程和逻辑设计，探索开发简单的互动应用或小工具；也可以围绕校园或生活中的实际痛点，写出一份迷你需求规格（PRD），并借助 AI 完成 <strong>最小可行原型（MVP）</strong>。</p>
+      <p>在项目过程中，我们会引导孩子完整经历 <strong>“发现真问题 → 创意构思 → 方案设计 → 原型制作 → 报错排查与真实反馈迭代”</strong> 的全链路工程过程。让孩子亲身理解：<strong>好作品从来不是“一次生成”出来的，而是经过一次次思考、修改、验证和打磨出来的。</strong></p>
+
+      <h3 class="sec-h3" id="sec-3-4">
+        <span class="h3-num">3.4</span>
+        <span>第四阶段：成果展示与表达能力培养</span>
+      </h3>
+      <p>完成项目之后，我们绝不会把学习停留在“把文件交上去”就结束了。我们同样看重孩子能不能站在台前，清楚地向外界介绍自己的作品：</p>
+      <ul>
+        <li>为什么会有这个想法？作品想解决谁的什么问题？</li>
+        <li>在制作过程中遇到了哪些卡点和报错？</li>
+        <li>使用了哪些 AI 工具，又有哪些关键判断和修改是自己亲手完成的？</li>
+        <li>如果再优化下一版，还有哪些可以改进的地方？</li>
+      </ul>
+      <p>通过这样的<strong>公开路演复盘与展示</strong>，孩子不仅积累了真实的项目实践经验，也锻炼了结构化表达、沟通交流和总结反思的能力。每一个阶段的学习，都会留下对应的学习记录、导师反馈与可展示成果——让家长不仅知道孩子“上了多少节课”，更能够亲眼看见孩子“做出了什么、进步了什么”。</p>
+
+      <!-- CHAPTER 4 -->
+      <h2 class="sec-h2" id="sec-4">第四章｜教学交付：如何确保孩子真正学有所获？</h2>
 
       <h3 class="sec-h3" id="sec-4-1">
         <span class="h3-num">4.1</span>
-        <span>能力模型：AI 原住民如何从“专才”跃迁为“全栈通才”？</span>
+        <span>总部赋能平台 + 合作机构协同交付模式</span>
       </h3>
 
       <h4 class="sec-h4">4.1.1 【演讲逐字稿】</h4>
 
-      <p>那么，面对这样的时代，我们的孩子——这一代真正的 <strong>AI 原住民（AI Native）</strong>——究竟需要什么样的能力底座，才能在未来 10 年不仅活下来，还能赢得从容？</p>
+      <p>讲到这里，可能有家长会非常务实地问一个问题：<br />
+      “课程理念听起来很系统，但具体由谁来教？如果不同校区、不同合作机构的教学水平不一样，又怎么保证质量不走样？”</p>
 
-      <p>答案就藏在一个结构性的大反转里：<span class="cue">[语速放慢，清晰吐字]</span><br />
-      过去工业时代推崇<strong>“单一技能的螺丝钉专才”</strong>，你把英语翻译练到极致、把画画练到极致、或者把某种编程语言背到极致，就能吃一辈子。<br />
-      但在 AI 时代，<strong>所有单点执行技能的边际成本正在趋近于零。</strong>真正具备不可替代性的，是能够横向贯通的 <strong>“AI 时代全栈通才（Generalist）”</strong>，我把它总结为一个 <strong>三维能力公式</strong>：</p>
+      <p>这个问题，我们比家长更看重。因为对于教育项目来说，课程设计只是起点，<strong>真正决定孩子学习体验和成果下限的，是后端的教学交付。</strong></p>
 
-      <h4 class="sec-h4">4.1.2 【三维通才核心拆解】</h4>
+      <p>硅基纪元采用的是<strong>“总部教育赋能平台 + 合作机构协同交付”</strong>的双轮模式，职责边界非常清晰：</p>
 
-      <ol class="pillar-list">
-        <li>
-          <strong>1. AI 思维（懂边界、会编排、重评测）</strong><br />
-          不是把 AI 当成一个会聊天的搜索框，而是懂得拆解任务、编排智能体工作流、设定安全与隐私边界，并具备批判性思维——知道 AI 什么时候会产生幻觉，懂得用定量评测（Eval）去校准结果。
-        </li>
-        <li>
-          <strong>2. 商业与用户思维（真需求、MVP、OPC 独立创造力启蒙）</strong><br />
-          这里要提到一个当下最火的概念——<strong>OPC（一人独立创造力 / 迷你产品经理思维）</strong>。不是让未成年人去违规经商，而是让孩子从小理解：<strong>一个好作品不是“我觉得酷”，而是“真正帮到了谁”</strong>。懂得先做一个最小可行原型（MVP），拿到真实用户手里做<strong>市场验证（Market Validation）</strong>，听懂反馈、持续迭代。
-        </li>
-        <li>
-          <strong>3. 工程思维（问题定义、白盒拆解、端到端交付）</strong><br />
-          敢于面对空白页面，自己定义问题（Problem Framing）、写出清晰的需求规格（PRD），理解底层技术如何衔接，最终把它<strong>真实上线（Shipped）</strong>到公网或做成软硬结合的实体，而不是永远停留在“纸上谈兵”。
-        </li>
-      </ol>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">协同主体</th>
+            <th>核心职责与交付保障</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>硅基纪元总部赋能平台</strong></td>
+            <td>负责核心课程体系研发、教学平台建设、师资标准制定、导师培训与认证，以及全流程教学质量监督管理。</td>
+          </tr>
+          <tr>
+            <td><strong>本地合作机构</strong></td>
+            <td>负责当地招生服务、实体教学场地保障、日常排课、高频家长沟通，以及按合同约定的线下现场教学服务。</td>
+          </tr>
+        </tbody>
+      </table>
 
-      <div class="highlight-quote">
-        <div class="highlight-quote-label">🔥 金句 Highlight · 否定再定义公式（建议单页大字）</div>
-        <p class="highlight-quote-text">当 AI 负责 10 秒生成 100 个方案时，孩子真正的护城河不再是“记住答案”，而是三个 AI 永远替代不了的词：品味（Taste）、判断力（Judgment），以及对结果负责的主导权（Agency）。</p>
-      </div>
+      <p>通过这种标准化分工，课程研发底座与一线教学执行形成统一标准，避免课程质量因地区或单店差异而大幅波动。</p>
 
       <h3 class="sec-h3" id="sec-4-2">
         <span class="h3-num">4.2</span>
-        <span>品类切割：为什么“AI 青少年作品集”彻底不同于传统少儿编程？</span>
+        <span>师资体系、全流程质控与透明家校沟通</span>
       </h3>
 
       <h4 class="sec-h4">4.2.1 【演讲逐字稿】</h4>
 
-      <p><span class="cue">[过渡去广告味：踩坑共情法]</span><br />
-      前面讲的这些国家政策、大厂信号和能力模型，不是我坐在书房里空想出来的。过去这段时间，我们接触了大量家长和孩子，发现大家普遍踩过同一个坑：花了几万块上传统编程班，孩子学了两年，除了考了两张薄薄的纸质证书、照着老师的代码抄出几个只能躺在自己电脑里的本地小动画，<strong>一旦合上教材，面对现实世界里一个真实的小需求，孩子依然不知道从何下手。</strong></p>
+      <p>在最关键的<strong>师资方面</strong>，我们计划建立严格的分层师资体系——通过<strong>「教师选拔 → 岗前培训 → 试讲考核 → 带班认证 → 持续复训 → 教学督导」</strong>六道闭环机制，逐步形成标准化的师资管理。</p>
+      <p>在这里我想跟各位家长交个底：我们不希望仅凭一个人的头衔或者一纸履历来判断教学能力，而是更看重导师<strong>真实的专业功底、实际项目经验、课堂引导表现与项目交付水平</strong>。</p>
 
-      <p>我们忍不了这样的“伪科技教育”。<span class="cue">[克制的愤怒，停顿 1 秒]</span><br />
-      我们问了自己一句话：<strong>凭什么孩子在最好的年纪，只能学过时的语法、做千篇一律的作业，而不能像真正的硅谷工程师一样，亲手把脑子里的奇思妙想变成全世界都能点开使用的真实作品？</strong></p>
+      <p>在<strong>教学过程质控</strong>上，我们会建立<strong>“开班前检查、课堂抽查、阶段性复盘、导师反馈、问题整改”</strong>五位一体的质量管理机制。同时，我们希望为每一位学员逐步沉淀完整的学习过程记录——从入学评估、课程学习、项目实践、导师点评到阶段成果展示，全程有迹可循。<strong>让教学质量不再依靠空洞的口头承诺，而是通过真实的过程记录与孩子手里的作品来检验。</strong></p>
 
-      <p>这就是我们死磕 <strong>“AI 青少年作品集”</strong> 的全部初衷。它和传统编程课，根本不是同一代物种：</p>
+      <p>对家长而言，我们同样坚持建立透明的沟通机制：让家长清楚知道孩子的学习进度、阶段任务、作品完成度以及下一步可以提升的方向。因为我们始终认为，<strong>教育不是孩子和老师关起门来单方面的事情，家长的理解、看见与参与，本身就是孩子最好的支撑。</strong></p>
 
-      <ul>
-        <li><strong>角色不同：</strong>传统课培养的是“听话敲代码的操作工”；我们培养的是<strong>“指挥 AI 造产品的迷你架构师与创造者”</strong>。</li>
-        <li><strong>过程不同：</strong>传统课是照本宣科背语法；我们严格遵循教育部 2025 指南<strong>“育人为本、技术为用、分层递进”</strong>的原则，按孩子不同认知阶段调节技术深度，走通 <strong>「兴趣造物 → 规格构建 → 市场验证 → 公开路演」</strong> 四步真实工程闭环。</li>
-        <li><strong>结果不同：</strong>传统课结营拿到的是一张放进抽屉就吃灰的证书；而我们的孩子带走的，是一份<strong>有公开访问链接、有真实用户反馈、有完整研发日志与排错复盘、甚至软硬结合可触摸的“个人数字作品集资产（Portfolio Asset）”</strong>。</li>
-      </ul>
-
-      <h4 class="sec-h4">4.2.2 【“这从来不只是关于 X，而是关于 Y”高燃升维】</h4>
-
-      <div class="stage-box">
-        🎯 <strong>【舞台节奏提示】</strong>此处由平稳转为铿锵，句末短促有力，推向全场第一个情绪顶点。
-      </div>
-
-      <p>很多人以为，做一套 AI 作品集，只是为了帮孩子多学几个前沿工具，或者为将来参加科创竞赛、申请海内外名校 Maker Portfolio 攒一份好看的背景材料。</p>
-
-      <p><strong>不。</strong><span class="cue">[干脆利落，停顿 1 秒]</span></p>
-
-      <p>它从来不只是关于多拿一个奖项、或者多写一行简历；<br />
-      它是关于<strong>把孩子从被动刷屏幕的“数字消费者”，彻底唤醒成掌控未来的“数字创造者”</strong>；<br />
-      它是关于在孩子 12 岁、15 岁、17 岁最敢想敢干的年纪，<strong>亲手递给他一把属于 AI 时代的杠杆——让他第一次亲眼见证：原来我脑子里的一个想法，真的可以被全世界看见、被真实的人使用、真的能改变一点点这个世界！</strong></p>
-
-      <h3 class="sec-h3" id="sec-4-3">
-        <span class="h3-num">4.3</span>
-        <span>信念宣言：我们为什么死守这三条底线？</span>
-      </h3>
-
-      <h4 class="sec-h4">4.3.1 【演讲逐字稿（Anaphora 三段式排比复沓）】</h4>
-
-      <p>在做这件事的每一天，面对市面上各种“三天速成 AI 大神”“一键代做竞赛拿奖”的浮躁诱惑，我们心里只死守三条绝不妥协的信念：</p>
-
-      <ul>
-        <li><strong>我们相信</strong>，最好的 AI 教育绝不是替孩子偷懒、制造依赖，而是用清晰的规范护栏，守护孩子的独立思考、批判性思维与好奇心；</li>
-        <li><strong>我们相信</strong>，真正的科技素养不是“过拟合”地背诵一万道标准题，而是在一次次真实的构思、报错、重构和用户验证里，长出面对未知世界的底气与韧性；</li>
-        <li><strong>我们相信</strong>，每一个孩子生来都是创造者——只要给对方法、给对舞台，<strong>中国孩子同样能做出令全球惊艳的 AI 作品！</strong></li>
-      </ul>
-
-      <!-- SECTION 5 -->
-      <h2 class="sec-h2" id="sec-5">五、电影感收尾与低门槛邀约：五年回望（21–25 分钟）</h2>
+      <!-- CHAPTER 5 -->
+      <h2 class="sec-h2" id="sec-5">第五章｜学习成果：孩子最终能够获得什么？</h2>
 
       <h3 class="sec-h3" id="sec-5-1">
         <span class="h3-num">5.1</span>
-        <span>电影感升华结尾（五年回望法）</span>
+        <span>四大核心能力收获与可持续成长档案</span>
       </h3>
 
-      <h4 class="sec-h4">5.1.1 【演讲逐字稿】</h4>
-
-      <div class="stage-box">
-        🎯 <strong>【舞台节奏提示】</strong>此处切忌扯嗓子喊口号！反而要彻底放慢语速、声音沉下来、像和老朋友交心一样，把情绪留白交给家长自己回味。
+      <div class="fact-card">
+        <div class="fact-card-header">5.1.1 📌 国际参照锚点（为什么“有过程记录的原创作品集”正在成为全球通行证？）</div>
+        <ul>
+          <li>以全球顶尖理工名校 <strong>MIT Maker Portfolio（麻省理工创客作品集）</strong> 官方公开的评审标准为例：</li>
+          <li>明确拒绝“照着教程复刻”或“套壳玩具”，要求项目具备 <strong>Substantial, Original, and Technically Creative（扎实、原创、技术创造力）</strong>；</li>
+          <li>申请人须填写详尽的 <em>Maker Questionnaire</em>（拆解 <strong>What 做了什么、How 怎么造的、Why 为什么做</strong>），并可提交最多 25 份工程附件（架构图、演示视频、技术说明），交由教授或专业校友审阅；</li>
+          <li><strong>核心考察点：</strong>不是光鲜的包装，而是<strong>个人真实贡献度、设计取舍思考、以及遇到困难时如何排错迭代</strong>。（<em>合规说明：此处作为国际高校考察“原创过程与真实作品”的客观参照案例，不构成任何升学或录取承诺。</em>）</li>
+        </ul>
       </div>
 
-      <p>各位家长，今晚走出这个会场之后，我们很快又会被日常的学业、月考、家长群消息和琐碎的工作淹没。</p>
+      <h4 class="sec-h4">5.1.2 【演讲逐字稿】</h4>
 
-      <p>但我衷心地希望，<strong>五年后的某一天</strong>——当 AI 彻底重塑了每一行每一业，当您的孩子站在人生一个全新的高度，自信地向世界展示自己亲手创造的作品，从容面对一切不确定性的时候——您会微笑着想起今天晚上：</p>
+      <p>接下来，我们谈一个家长非常关心的问题：孩子学习 AI 之后，最终能够获得什么？</p>
+
+      <p>我们的答案，不是简单地给孩子发一张放到抽屉里就会吃灰的结业证书，也绝不承诺孩子学完几天就掌握某种“万能神技”。我们更加关注孩子在学习过程中真正内化的能力，以及这些能力能否通过<strong>看得见、摸得着的真实成果</strong>体现出来：</p>
+
+      <ul>
+        <li><strong>第一，AI 素养的实质提升：</strong>理解人工智能的基本原理与局限，知道如何合规、合理地使用 AI，具备独立核验与安全意识。</li>
+        <li><strong>第二，真实问题解决能力：</strong>能够从生活中一个具体问题出发，拆解需求、设计方案，并借助 AI 和技术工具把方案落地。</li>
+        <li><strong>第三，创造与实践能力：</strong>不再只是被动使用别人做好的 App 和游戏，而是真正参与属于自己的项目设计、原型制作、报错排查与优化迭代。</li>
+        <li><strong>第四，表达与公开展示能力：</strong>能够自信地站在大家面前，讲清楚创作思路、实现过程、遇到过什么困难以及自己是如何解决的。</li>
+      </ul>
+
+      <p>放眼国际顶尖理工教育（例如 MIT 的创客作品集评审），考核的恰恰也不是孩子背过多少知识点，而是<strong>“你做了什么、怎么造的、为什么做、踩过什么坑、哪些核心部分是你自己完成的”</strong>。这些能力需要持续累积，不可能靠突击速成。</p>
+
+      <p>因此，我们希望为每一位学员建立<strong>可持续积累的个人成长档案</strong>——通过阶段作品、项目研发过程记录、导师评价和家长反馈，把孩子的每一次思考、试错和突破留存下来，让成长真正有迹可循。</p>
 
       <div class="highlight-quote">
-        <div class="highlight-quote-label">🔥 终极金句 Highlight · 建议黑底白字大屏定格</div>
-        <p class="highlight-quote-text">“就是从那一天开始，我们决定不再用旧地图，去限制孩子走向新大陆。”</p>
+        <div class="highlight-quote-label">🔥 金句 Highlight · 认知破壁</div>
+        <p class="highlight-quote-text">成绩单只能证明孩子“答对过已知的题”；而一份带完整研发日志与真实体验的 AI 作品集，才能证明孩子“解决过未知的难题”。</p>
       </div>
-
-      <p>未来已经来了。这一次，别让孩子做战战兢兢的追赶者——<strong>让我们一起，把孩子培养成定义未来的浪潮本身。</strong></p>
 
       <h3 class="sec-h3" id="sec-5-2">
         <span class="h3-num">5.2</span>
-        <span>高转化价值钩子收口（Value-First CTA，全程合规无硬推）</span>
+        <span>学生年度竞赛与成长激励（规划机制）</span>
       </h3>
 
       <h4 class="sec-h4">5.2.1 【演讲逐字稿】</h4>
 
-      <p>最后，我不打算在台上向大家推销任何昂贵的长期课程——因为教育这件事，<strong>听大人讲一百遍，不如让孩子亲手试一次。</strong></p>
+      <p>除此之外，硅基纪元在整体业务规划中，还专门设计了<strong>学生年度竞赛与成长激励机制</strong>。</p>
 
-      <p>今天我把两份实实在在的东西，放在大屏幕这个二维码里，免费送给在座每一位家长：</p>
+      <p>我们计划每年组织一次面向在读学生的 AI 教育与创作主题竞赛。和传统只看代码背诵的比赛不同，这个竞赛不仅看作品最终的呈现效果，还会综合考察 <strong>创意构思、问题理解深度、AI 使用与事实验证、作品完成度、原创性，以及现场表达展示</strong> 六大维度。</p>
 
-      <ol>
-        <li><strong>一份深度参考资料：</strong>今天演讲中提到的 <strong>《2025 教育部 AI 教育双指南重点解读 + 全球青少年作品集案例拆解清单》</strong>，扫码直接领走，回家就能对照着看；</li>
-        <li><strong>一次低门槛实战体验：</strong>现场开放 <strong>15 个“90 分钟 AI 作品集原型体验工坊 + 一对一分龄成长评估”名额</strong>——不需要孩子有任何编程基础，带孩子来现场，亲手把他的一个小想法变成第一个可运行的 AI 原型作品。<strong>您不用听我吹得多好，您亲眼看看这 90 分钟里孩子眼里有没有光，再做决定。</strong></li>
-      </ol>
+      <p>我们希望通过这样一个公开的舞台，让孩子有机会展示自己的作品，与全国各地的同龄创造者交流，也在真实比拼中看到自己的闪光点与新的兴趣方向。</p>
 
-      <p>我是【你的名字】，今晚非常荣幸与各位并肩探讨孩子的未来。会后我会在台下停留半小时，随时欢迎大家带着孩子的具体情况来找我一对一交流。</p>
+      <p>按照规划，竞赛拟设置不同奖励层级，<strong>其中最高档奖励规划为人民币 10 万元</strong>。（具体的竞赛赛道、获奖名额、评审办法以及奖金发放条件，均将以每届正式对外公布的竞赛规则为准。）</p>
 
-      <p>谢谢大家！<span class="cue">[鞠躬，停顿 2 秒等待掌声]</span></p>
+      <p><span class="cue">[语气诚恳坚定]</span>在这里我也想特别向各位家长强调一句：<strong>竞赛本质上是一种学习激励和成果展示机制，绝不是对升学、获奖或者未来发展的保证。</strong>我们更希望孩子享受探索、创造与站上舞台的过程，在一次次实践和掌声中建立属于自己的底气。</p>
 
-      <hr class="divider prep-only" />
+      <!-- CHAPTER 6 -->
+      <h2 class="sec-h2" id="sec-6">第六章｜家长最关心的事情：孩子使用 AI，安全吗？</h2>
 
-      <!-- APPENDIX -->
+      <h4 class="sec-h4">6.1 【演讲逐字稿】</h4>
+
+      <p>讲到这里，我想专门留出两分钟，正面回答几乎每一位家长心头最大的那个顾虑：<br />
+      <strong>让未成年人接触和使用人工智能，到底安不安全？会不会学坏、会不会泄露隐私、会不会产生依赖？</strong></p>
+
+      <p>我们非常认同您的谨慎。在硅基纪元，AI 教育不仅要教孩子如何使用技术，更必须守住安全与责任的底线。我们从四个维度建立严密防护：</p>
+
+      <div class="safety-card">
+        <ol style="margin:0; padding-left: 20px;">
+          <li><strong>工具使用规范：</strong>严格依据不同年龄段与教学任务选用适配工具，并建立清晰的操作指引，绝不放任低龄孩子无序使用开放式生成功能。</li>
+          <li><strong>信息安全与隐私保护：</strong>严禁孩子向 AI 输入真实姓名、家庭住址、联系方式等个人敏感信息；对于学生作品和学习数据，坚持必要、适度原则，严格落实<strong>最小化收集、分级权限、保存期限管理与监护人授权</strong>。</li>
+          <li><strong>内容安全与人工指导：</strong>AI 生成的内容并不一定准确，也可能出现不适合未成年人的信息。因此，我们<strong>绝不把 AI 当成替代教师的工具</strong>，而是通过课程规则、导师全程把关与必要的人工干预，引导孩子学会辨别与核验。</li>
+          <li><strong>分学段年龄适配：</strong>不同年龄孩子的认知水平不同，我们会严格遵循国家《中小学生成式人工智能使用指南（2025年版）》的学段边界（如小学重引导体验禁独自开放生成、初中重逻辑分析、高中重探究原理），科学安排内容与工具权限。</li>
+        </ol>
+      </div>
+
+      <p>我们始终认为：<strong>让孩子学会使用 AI 很重要，但让孩子学会正确、安全、有边界地使用 AI，同样重要。</strong>这是硅基纪元长期坚持的教育责任。</p>
+
+      <!-- ENDING -->
+      <h2 class="sec-h2" id="sec-ending">结尾｜让每个孩子都能被世界看到</h2>
+
+      <h4 class="sec-h4">7.1 【演讲逐字稿】</h4>
+
+      <div class="stage-box">
+        🎯 <strong>【舞台节奏提示】</strong>进入结尾，先以三段式排比拉满信念感，随后在“五年回望”段落彻底放慢语速、声音沉下来，像和老朋友交心一样，把情绪留白交给家长回味。
+      </div>
+
+      <p>最后，我想回到今天宣讲最初提出的那个问题：<br />
+      在 AI 时代，我们究竟希望孩子成长为什么样的人？</p>
+
+      <p>我们无法准确预测未来十年会出现什么样的新技术，也无法提前知道今天的孩子将来会从事什么具体职业。但有一件事是确定无疑的：未来的世界，不会只属于机械背诵标准答案的人，它一定属于那些<strong>能够持续学习、独立思考、主动探索，并且有能力把想法变成现实的创造者</strong>。</p>
+
+      <p>在做硅基纪元的每一天，面对各种“速成神话”的诱惑，我们心里只死守三条信念：</p>
+
+      <ul>
+        <li><strong>我们相信</strong>，最好的 AI 教育绝不是替孩子偷懒、制造依赖，而是用清晰的规范护栏，守护孩子的独立思考与好奇心；</li>
+        <li><strong>我们相信</strong>，真正的科技素养不是“过拟合”地背诵一万道题，而是在一次次构思、报错、重构和真实验证里，长出面对未知世界的底气；</li>
+        <li><strong>我们相信</strong>，每一个孩子生来都是创造者——只要给对方法、给对舞台，我们的孩子同样能做出令世界眼前一亮的优秀作品！</li>
+      </ul>
+
+      <p><span class="cue">[放慢语速，声音柔和而笃定]</span>各位家长，今晚走出这个会场之后，大家很快又会被日常的学业、月考、工作琐事包围。但我衷心地希望，<strong>五年后的某一天</strong>——当您的孩子自信地向世界展示自己亲手打造的作品，从容面对一切不确定性的时候，您会微笑着想起今天：</p>
+
+      <div class="highlight-quote">
+        <div class="highlight-quote-label">🔥 终极金句 Highlight · 建议黑底白字大屏定格</div>
+        <p class="highlight-quote-text">从学习者到创造者，让每个孩子都能被世界看到。</p>
+      </div>
+
+      <p>我们以 AI 素养教育为起点，以项目实践为路径，以创造力培养为核心，希望陪伴更多孩子建立面向未来的综合能力。这不仅是<strong>硅基纪元</strong>的品牌理念，也是我们希望与各位家长共同努力的方向。</p>
+
+      <p>今天我不会在台上强推任何课程——因为教育这件事，听大人讲一百遍，不如让孩子自己真正试一次。如果您想进一步了解分龄课程安排、观看真实项目案例，或者带孩子预约一次沉浸式 AI 创作体验，会后我会在现场停留半小时，欢迎随时扫码或直接找我交流。</p>
+
+      <p>感谢各位家长今天的聆听，期待未来能够与大家一起，陪伴孩子探索 AI、理解 AI、创造未来。谢谢大家！<span class="cue">[鞠躬，停顿 2 秒等待掌声]</span></p>
+
+      <!-- APPENDICES (PREP-ONLY) -->
       <section class="prep-only">
-        <h2 class="sec-h2" id="sec-appendix">附：演讲者台上控场与避坑速查（3 条核心心法）</h2>
+        <hr class="divider" />
+
+        <h2 class="sec-h2" id="sec-checklist">附 1｜正式宣讲前的内容核验清单</h2>
+        <div class="notice-box">
+          以下事项建议在正式对外宣讲前逐项确认，<strong>避免将规划内容表述为已经落地的服务或承诺</strong>：
+        </div>
         <ol>
-          <li>
-            <strong>金句页必须“留白 2 秒”：</strong>稿中标了 <code>🔥 金句 Highlight</code> 的 4 句话，建议做成<strong>全屏纯色背景 + 超大号字体（&gt;32pt）</strong>的独立 PPT 页；讲完立刻停顿 2 秒，给台下家长举起手机拍照、发朋友圈的时间——这就是一次演讲天然的 PR 裂变点。
-          </li>
-          <li>
-            <strong>轻重反差，绝不全程嘶吼：</strong>
-            <ul>
-              <li>第 2 幕讲斯坦福数据和教育部原文时，要像<strong>专业冷静的研究员</strong>（建立绝对权威与信任感）；</li>
-              <li>第 4 幕讲“过拟合的痛点”与“三条信念”时，能量拉升、短句加速（建立 Passion 与信念感）；</li>
-              <li>第 5 幕“五年回望”时，声音彻底压轻、放慢（制造余韵与感动）。</li>
-            </ul>
-          </li>
-          <li>
-            <strong>合规红线底气：</strong>整篇稿件所有年份（2017/2022/2023/2024.11/2025.04/2025.05/2025.10/2026）、文件号、张一鸣与 Dario Amodei 原话、斯坦福及 MIT 官方标准均为可查证事实；且<strong>零虚假升学承诺、零贬低公立校、零诱导未成年人退学经商</strong>，在任何线下家长会、视频号直播或公众号宣发场景下都经得起合规审查。
-          </li>
+          <li><strong>课程体系：</strong>补充真实课程大纲、各阶段课时、适龄范围、课程目标及项目案例。</li>
+          <li><strong>师资团队：</strong>确认导师名单、专业背景、教学经验、培训认证机制及可公开使用的个人介绍。</li>
+          <li><strong>教学交付：</strong>明确总部与合作机构的实际职责、课堂管理流程、家长沟通机制及质量监督安排。</li>
+          <li><strong>学习成果：</strong>准备真实学生作品、项目过程记录、导师评价和成长档案样例；未经授权不得展示学生个人信息。</li>
+          <li><strong>年度竞赛：</strong>确认竞赛是否正式启动，并形成正式规则、赛道、评审标准、名额及奖金发放条件。最高 10 万元奖励在规则正式发布前应明确标注为<strong>规划内容</strong>。</li>
+          <li><strong>课程价格与服务：</strong>核实年度产品价格、课程课时、设备、AI Token 额度、服务边界、合同及退费条款。</li>
+          <li><strong>合作与资质：</strong>核实高校、科研机构、企业等合作关系及对外宣传授权，不将意向合作表述为正式合作。</li>
+          <li><strong>未成年人保护：</strong>确认 AI 工具的年龄适配、监护人授权、个人信息保护、内容安全和数据保存制度。</li>
+          <li><strong>政策引用：</strong>正式使用前核对政策文件全称、发布时间、发布部门及原文要求（已核对：《关于加强中小学人工智能教育的通知》2024.11、《教育部等九部门关于加快推进教育数字化的意见》教办〔2025〕3号 2025.04.16、《中小学人工智能通识教育指南（2025年版）》《中小学生成式人工智能使用指南（2025年版）》2025.05），尤其注意不同学段的生成式 AI 使用限制。</li>
+        </ol>
+
+        <h2 class="sec-h2" id="sec-slogans">附 2｜对外传播核心表达与台上控场心法</h2>
+
+        <div class="core-lines-grid">
+          <div class="core-line-card">以 AI 素养教育，培养 Native AI 人才</div>
+          <div class="core-line-card">从学习者到创造者，让每个孩子都能被世界看到</div>
+        </div>
+
+        <ol style="margin-top: 20px;">
+          <li><strong>金句页“留白 2 秒”：</strong>文中 5 处 <code>🔥 金句 Highlight</code> 建议制作成大字独立 PPT 页；讲完立刻停顿 2 秒，方便现场家长拍照传播。</li>
+          <li><strong>轻重反差，绝不全程嘶吼：</strong>第一章讲政策原文与斯坦福数据时，保持研究者般的冷静权威；第二、四章讲“过拟合痛点”与“三大信念”时拉起情绪；结尾“五年回望”时压低语速，制造余韵。</li>
+          <li><strong>合规即信任：</strong>全篇不踩升学承诺红线、不贬低公立学校、不鼓吹未成年人退学创业，所有年份与文件文号均经核验，经得起公开场域与家长圈层转发审查。</li>
         </ol>
       </section>
     </main>
